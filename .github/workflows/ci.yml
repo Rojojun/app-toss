@@ -31,12 +31,40 @@ jobs:
           cache: npm
           cache-dependency-path: miniapp/package-lock.json
       - run: npm ci
+      - run: npm run test:api && npm run test:stock && npm run test:household
       - run: npx tsc --noEmit
       - run: npx vite build
 
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: miniapp/package-lock.json
+      - run: npm ci
+        working-directory: miniapp
+      - run: npx playwright install --with-deps chromium
+        working-directory: miniapp
+      - run: npm run test:e2e
+        working-directory: miniapp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: miniapp/test-results
+          if-no-files-found: ignore
+
   ci:
     if: always()
-    needs: [backend, frontend]
+    needs: [backend, frontend, browser]
     runs-on: ubuntu-latest
     steps:
       - env:

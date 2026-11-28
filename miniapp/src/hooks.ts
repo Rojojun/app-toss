@@ -18,11 +18,11 @@ export const useItems = (householdId: string | undefined) =>
     enabled: Boolean(householdId),
   });
 
-export const useHousehold = (householdId: string | undefined) =>
+export const useHousehold = (householdId: string | undefined, enabled = true) =>
   useQuery({
     queryKey: ["household", householdId],
     queryFn: () => getHousehold(householdId as string),
-    enabled: Boolean(householdId),
+    enabled: Boolean(householdId) && enabled,
   });
 
 export const useStockChanges = (householdId: string | undefined, itemId: string | undefined) =>
@@ -68,7 +68,7 @@ export const useCurrentHousehold = () => {
   const household = households.find((entry) => entry.id === storedId) ?? households[0];
   const select = useCallback((id: string) => selectHousehold(id), []);
 
-  return { loading: me.isPending, household, households, select };
+  return { loading: me.isPending, household, households, select, isError: me.isError, error: me.error, retry: me.refetch };
 };
 
 // ---- 캐시 갱신: 서버가 돌려준 최신 물품으로 목록을 바꾼다(충돌 응답의 currentItem 포함).

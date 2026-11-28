@@ -4,9 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test:api": "node scripts/check-api-client.mjs",
+    "test:stock": "node scripts/check-stock-adjustment.mjs",
     "dev": "vite dev",
     "build": "vite build && ait build",
-    "deploy": "ait deploy"
+    "deploy": "ait deploy",
+    "test:e2e": "playwright test",
+    "test:household": "node scripts/check-household-change.mjs"
   },
   "dependencies": {
     "@apps-in-toss/web-framework": "3.7.0",
@@ -14,12 +18,14 @@
     "@tanstack/react-query": "^5.104.1",
     "@toss/tds-mobile": "^2.5.1",
     "@toss/tds-mobile-ait": "^2.5.1",
+    "lucide-react": "^1.58.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
     "@apps-in-toss/devtools": "3.7.0",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",

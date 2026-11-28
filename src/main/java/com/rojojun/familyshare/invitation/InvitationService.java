@@ -25,7 +25,9 @@ public class InvitationService {
 
     @Transactional
     public Issued issue(UUID userId, UUID householdId, int maxUses, Duration validFor) {
+        var household = householdRepository.getHouseholdForUpdate(householdId);
         memberRepository.getMember(householdId, userId).requireOwner();
+        household.requireFamily();
 
         var issued = tokenGenerator.generate();
         var invitation = invitationRepository.save(InvitationModel.create(
@@ -40,34 +42,52 @@ public class InvitationService {
 
     @Transactional(readOnly = true)
     public Preview preview(String rawToken) {
+        return preview(rawToken, null);
+    }
+
+    @Transactional(readOnly = true)
+    public Preview preview(String rawToken, UUID userId) {
         var invitation = invitationRepository.getByTokenHash(tokenGenerator.hash(rawToken));
         var household = householdRepository.getHousehold(invitation.getHouseholdId());
-
-        return new Preview(household.getName(), invitation.isAvailableAt(Instant.now()));
+        var reason = invitation.unavailableReasonAt(Instant.now());
+        if (reason == null && household.getHouseholdType() != com.rojojun.familyshare.household.HouseholdType.FAMILY)
+            reason = InvitationUnavailableReason.NOT_FAMILY;
+        boolean member = userId != null && memberRepository.existsById(new HouseholdMemberId(household.getId(), userId));
+        return new Preview(household.getName(), reason == null, reason, member ? household.getId() : null, member);
     }
 
     @Transactional
     public Accepted accept(UUID userId, String rawToken, String nickname) {
-        var invitation = invitationRepository.getByTokenHashForUpdate(tokenGenerator.hash(rawToken));
+        var tokenHash = tokenGenerator.hash(rawToken);
+        var householdId = invitationRepository.findHouseholdIdByTokenHash(tokenHash)
+                .orElseThrow(InvitationNotFoundException::new);
+
+        var household = householdRepository.getHouseholdForUpdate(householdId);
+        var invitation = invitationRepository.getByTokenHashForUpdate(tokenHash);
 
         return memberRepository.findById(new HouseholdMemberId(invitation.getHouseholdId(), userId))
                 .map(existing -> new Accepted(existing, false))
-                .orElseGet(() -> new Accepted(memberRepository.save(invitation.accept(
-                        householdRepository.getReferenceById(invitation.getHouseholdId()),
-                        appUserRepository.getReferenceById(userId),
-                        nickname,
-                        Instant.now())), true));
+                .orElseGet(() ->{
+                    return new Accepted(memberRepository.save(invitation.accept(
+                            household,
+                            appUserRepository.getReferenceById(userId),
+                            nickname,
+                            Instant.now())), true);
+                });
     }
 
     @Transactional
     public void revoke(UUID userId, UUID householdId, UUID invitationId) {
+        householdRepository.getHouseholdForUpdate(householdId);
         memberRepository.getMember(householdId, userId).requireOwner();
+
         invitationRepository.getInHousehold(invitationId, householdId).revokeAt(Instant.now());
     }
 
     public record Issued(InvitationModel invitation, String rawToken) {}
 
-    public record Preview(String householdName, boolean available) {}
+    public record Preview(String householdName, boolean available, InvitationUnavailableReason reason,
+                          UUID householdId, boolean alreadyMember) {}
 
     public record Accepted(HouseholdMember member, boolean created) {}
 }

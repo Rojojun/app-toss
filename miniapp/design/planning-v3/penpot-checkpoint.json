@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-28",
+  "target": "http://localhost:9001",
+  "fileId": "626bde7d-5298-80ba-8008-fe91d7550b0f",
+  "mainPageId": "2e78bcca-391c-8011-8009-02a0c261b0ed",
+  "libraryPageId": "2e78bcca-391c-8011-8009-02a0c2833f15",
+  "accessibilityPageId": "2e78bcca-391c-8011-8009-02a294da3a09",
+  "status": "design-reflection-complete",
+  "verified": {
+    "mainBoards": 75,
+    "components": 23,
+    "typographies": 40,
+    "tokenSets": {
+      "salim/light": 31,
+      "salim/dark": 31
+    },
+    "namedFlows": 8,
+    "sourceClickRegions": 197,
+    "missingScreens": 0,
+    "wrongDestinations": 0,
+    "reflowWordWrapUpdatedCases": 16,
+    "accessibilityBoards": 16,
+    "clickLinks": 197,
+    "delayLinks": 3,
+    "opaqueClickRegions": 0,
+    "textMismatches": 0,
+    "lightDarkPngChecked": true,
+    "narrowAndLargeTextPngChecked": true
+  },
+  "lastSavedVersionLabel": "전체 디자인 최종 · 75+16 · 2026-11-28",
+  "pending": [],
+  "notes": [
+    "Design reflection and representative PNG verification are complete.",
+    "Actual Toss/TDS runtime, OS accessibility, production auth and feature E2E remain separate from this design deliverable.",
+    "Policy review boards do not approve unresolved product policies.",
+    "Codex local Penpot URL now includes the existing account key; no key was committed to this repository."
+  ],
+  "savedAt": "2026-11-28T02:38:32.909Z",
+  "revision": 64,
+  "activeTheme": "Light"
+}

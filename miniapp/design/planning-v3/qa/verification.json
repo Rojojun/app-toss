@@ -1,0 +1,31 @@
+{
+  "mainBoards": 75,
+  "accessibilityBoards": 16,
+  "clickLinks": 197,
+  "delayLinks": 3,
+  "flows": 8,
+  "components": 23,
+  "tokenSets": [
+    {
+      "name": "salim/light",
+      "count": 31
+    },
+    {
+      "name": "salim/dark",
+      "count": 31
+    }
+  ],
+  "missing": [],
+  "wrong": [],
+  "opaque": [],
+  "textMismatch": [],
+  "savedVersion": "전체 디자인 최종 · 75+16 · 2026-11-28",
+  "revision": 64,
+  "pngs": [
+    "stock-light.png",
+    "stock-dark.png",
+    "large-text-200.png",
+    "narrow-320.png"
+  ],
+  "runtimeE2E": "not performed; separate from design review"
+}

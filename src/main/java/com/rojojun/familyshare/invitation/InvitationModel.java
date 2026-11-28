@@ -37,6 +37,11 @@ public class InvitationModel extends BaseEntity {
 
     private Instant revokedAt;
 
+    @Enumerated(EnumType.STRING)
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.VARCHAR)
+    @Column(length = 30)
+    private InvitationUnavailableReason invalidationReason;
+
     @Version
     @Column(nullable = false)
     private long version;
@@ -70,7 +75,7 @@ public class InvitationModel extends BaseEntity {
     }
 
     public boolean isAvailableAt(Instant now) {
-        return revokedAt == null
+        return invalidationReason == null && revokedAt == null
                 && expiresAt.isAfter(now)
                 && usedCount < maxUses;
     }
@@ -79,6 +84,7 @@ public class InvitationModel extends BaseEntity {
         if (!isAvailableAt(now)) {
             throw new ApiException(ErrorCode.INVITATION_UNAVAILABLE, "사용할 수 없는 초대입니다.");
         }
+        household.requireFamily();
         consumeUseAt(now);
         return HouseholdMember.member(household, user, nickname);
     }
@@ -94,5 +100,18 @@ public class InvitationModel extends BaseEntity {
         if (revokedAt == null) {
             revokedAt = now;
         }
+    }
+
+    public void invalidateForHouseholdTypeChange(Instant now) {
+        // Preserve a hashed-token tombstone so previews can explain this confirmed cause.
+        if (isAvailableAt(now)) invalidationReason = InvitationUnavailableReason.HOUSEHOLD_TYPE_CHANGED;
+    }
+
+    public InvitationUnavailableReason unavailableReasonAt(Instant now) {
+        if (invalidationReason != null) return invalidationReason;
+        if (revokedAt != null) return InvitationUnavailableReason.REVOKED;
+        if (!expiresAt.isAfter(now)) return InvitationUnavailableReason.EXPIRED;
+        if (usedCount >= maxUses) return InvitationUnavailableReason.EXHAUSTED;
+        return null;
     }
 }

@@ -35,9 +35,11 @@ public class InvitationDto {
 
     public record AcceptRequest(@NotBlank @Size(max = 20) String nickname) {}
 
-    public record PreviewResponse(String householdName, boolean available) {
+    public record PreviewResponse(String householdName, boolean available, InvitationUnavailableReason reason,
+                                  UUID householdId, boolean alreadyMember) {
         static PreviewResponse from(InvitationService.Preview preview) {
-            return new PreviewResponse(preview.householdName(), preview.available());
+            return new PreviewResponse(preview.householdName(), preview.available(), preview.reason(),
+                    preview.householdId(), preview.alreadyMember());
         }
     }
 

@@ -1,12 +1,14 @@
 # 가족 생필품 API 계약 초안 v0.1
 
+> 이 문서는 현재 API 구현을 기술하는 하위 계약이다. 제품 요구사항은 [v2 추적표](09-household-v2-requirements.md)를 따른다. 사용자 확정 정책은 상대 수락 없는 즉시 양도 및 가구장·일반 구성원 분리 시 기존 가구 초대 유지다. 만료 사유 안내와 응답 유실 시 결과 복구 계약은 미구현이며, 아래 API의 존재만으로 기획 구현 완료를 뜻하지 않는다.
+
 작성일: 2026-10-01  
 대상: 앱인토스 미니앱 ↔ `family-share` 백엔드  
 기계 판독 명세: [openapi.yaml](./openapi.yaml)
 
 ## 이 문서의 상태
 
-이 문서는 API 계약이다. Postman에서 `openapi.yaml`을 Import하면 요청 목록과 스키마를 볼 수 있다. 아래 21개 요청은 모두 서버에 구현되어 있고, 점검용 `GET /health`(인증 없음)가 더 있다. 부족 알림 발송기(`AlertDelivery`)는 문구 승인 전이라 구현하지 않았다.
+이 문서는 API 계약이다. Postman에서 `openapi.yaml`을 Import하면 요청 목록과 스키마를 볼 수 있다. 아래 25개 요청은 서버에 구현되어 있고, 점검용 `GET /health`(인증 없음)가 더 있다. 가구 유형은 `SINGLE`/`FAMILY`를 사용한다.
 
 기획 기준은 [제품 기획](./01-product-plan.md)과 [사용자 전달·인증 흐름](./02-user-handoff.md)이다. 이번 초안은 백엔드 구현과 API 단독 테스트에 필요한 입력, 출력, 권한, 오류를 고정한다. 실제 토스 API 연결, 푸시 발송, 토스쇼핑 이동은 이 명세가 동작한다는 뜻이 아니다.
 
@@ -47,6 +49,8 @@
 | 19 | `POST /households/{householdId}/ownership-transfer` | 소유자 | 다른 멤버에게 소유권 이전 |
 | 20 | `DELETE /households/{householdId}` | 소유자 | 소유자 혼자 남았을 때 공간 해산 |
 | 21 | `PATCH /households/{householdId}/membership` | 멤버 | 이 공간에서 쓰는 내 이름(닉네임) 변경 |
+| 22 | `PATCH /households/{householdId}/type` | 소유자 | 현재 가구 유형 변경, 실제 변경 시 초대 전체 파기 |
+| 23 | `POST /households/{householdId}/single-transition` | 멤버 | 양도·탈퇴 후 새 1인가구 생성 |
 
 `GET /me`의 `households`가 공간 목록을 대신한다. 첫 버전에는 별도의 `GET /households`를 두지 않는다. 물품 삭제는 이 계약에서 보류한다.
 
@@ -109,7 +113,7 @@
 
 ## API 목록에 포함되지 않는 MVP 동작
 
-이 명세의 18개 요청은 미니앱/Postman에서 서버로 호출하는 HTTP API다. 제품 흐름을 완성하려면 다음 서버 내부 동작도 구현해야 하며, 사용자가 직접 호출하는 별도 endpoint는 필요 없다.
+이 명세의 25개 요청은 미니앱/Postman에서 서버로 호출하는 HTTP API다. 제품 흐름을 완성하려면 다음 서버 내부 동작도 구현해야 하며, 사용자가 직접 호출하는 별도 endpoint는 필요 없다.
 
 - 수량 변경이나 부족 기준 변경에서 `부족 아님 → 부족` 전이가 생기면, 같은 DB 트랜잭션에서 `LowStockEvent`를 기록하거나 발송 outbox에 넣는다.
 - 비동기 발송기가 해당 공간 멤버 중 서비스 알림 신청과 앱인토스 발송 동의가 확인된 사람만 골라 승인된 기능성 메시지를 보낸다. `(eventId, userId)` 기준 발송 기록으로 재시도 중복을 막는다.
@@ -130,3 +134,42 @@
 
 - 프로젝트 문서: [제품 기획](./01-product-plan.md), [사용자 전달·인증 흐름](./02-user-handoff.md)
 - 사용자 식별키 인증 코드 발급과 서버 교환: https://developers-apps-in-toss.toss.im/guide/authentication/anonymous-key-auth-code
+## 1인가구 분리 전환
+
+- 새 화면은 `name`, `nickname`, `householdType`을 명시한다. 구버전 호환을 위해 유형 누락/null은 FAMILY이며 알 수 없는 값은 400이다.
+- 가구 상세와 `/me.households`는 `householdType`을 반환한다.
+- SINGLE은 초대 발급과 신규 가입을 허용하지 않는다(400 VALIDATION_ERROR).
+- 같은 유형 저장은 초대를 유지한다. 실제 유형 변경은 사용 가능한 기존 초대를 무효화하고 HOUSEHOLD_TYPE_CHANGED 사유를 보존한다. 이미 만료·취소·소진된 초대의 원인은 유지한다.
+
+`POST /households/{householdId}/single-transition` (인증 필요)
+
+```json
+{
+  "newOwnerUserId": "양도 대상 구성원 UUID",
+  "name": "나의 살림",
+  "nickname": "나"
+}
+```
+
+- 관리자는 같은 가구의 다른 구성원 `newOwnerUserId`를 필수로 지정한다.
+- 일반 구성원은 `newOwnerUserId`를 생략하거나 null로 보낸다. 지정하면 거절한다.
+- 기존 가구가 FAMILY이고 다른 구성원이 있어야 한다. 혼자 남은 관리자는 `PATCH /households/{householdId}/type`으로 현재 가구를 변경한다.
+- 관리자: 상대 수락 없이 양도 → 본인 탈퇴 → 새 SINGLE 가구 생성. 일반 구성원: 본인 탈퇴 → 새 SINGLE 가구 생성. 두 경우 모두 기존 가구의 초대 코드는 유지한다.
+- 전체 작업은 하나의 트랜잭션이다. 실패하면 모두 롤백한다. 원래 가구의 유형, 물품, 변경 이력과 다른 구성원은 유지한다.
+- 성공 시 201과 새 가구의 `HouseholdDetail`을 반환한다. 화면은 반환된 가구 ID를 선택한다.
+- 이름은 1~100자(공백만 불가), 닉네임은 1~20자(공백만 불가).
+- 가구 → 초대 순서의 비관적 잠금으로 전환·발급·수락·탈퇴를 조율한다. 중복 전환 재요청은 기존 가구 멤버십이 없어 404로 거절한다. 동일 성공 응답 재반환은 지원하지 않으며, 클라이언트는 처리 중 중복 제출을 막는다.
+
+
+## 복구 가능한 가구 변경 (신규 화면 사용)
+
+- `PUT /household-changes/{requestId}`: 인증된 사용자의 UUID 요청 번호로 변경을 실행한다. 성공은 200과 불변 처리 영수증이다.
+- `GET /household-changes/{requestId}`: 같은 사용자의 완료 영수증을 조회한다. 타인의 요청은 404다. 404는 미완료/아직 커밋되지 않은 요청도 포함하므로 실패 확정으로 해석하지 않는다.
+- 유형 변경 본문: `{"householdId":"UUID","kind":"CHANGE_TYPE","householdType":"SINGLE"}`. 분리 본문: `{"householdId":"UUID","kind":"START_SINGLE","newOwnerUserId":"UUID 또는 null","name":"나의 살림","nickname":"나"}`.
+- 같은 사용자·같은 번호·같은 본문은 동일 영수증을 반환한다. 다른 본문 재사용은 409 IDEMPOTENCY_CONFLICT다. 원래 가구를 탈퇴하거나 해산한 후에도 영수증은 유지한다.
+- 응답 필드: requestId, sourceHouseholdId, kind, householdId, householdName, householdType, myRole, myNickname, departed, recipientNickname(null 가능), completedAt. 이름과 역할은 완료 당시 스냅샷이며 현재 가구 조회를 대신하지 않는다.
+- 클라이언트는 전송 전에 번호와 본문을 저장한다. 응답 유실 시 조회하고, 미확인 상태에서는 반드시 **같은 번호와 본문**으로만 재시도한다. 성공 화면에서 이동할 때 저장 요청을 지운다. 기존 single-transition은 이전 클라이언트 호환용이며 복구 보장은 신규 API에 적용된다.
+- 초대 미리보기는 available, unavailableReason, alreadyMember, householdId를 추가한다. 사유는 HOUSEHOLD_TYPE_CHANGED/REVOKED/EXPIRED/EXHAUSTED/NOT_FAMILY 또는 null이다. householdId는 인증된 현재 구성원에게만 제공하고 다른 사용자에게는 null이다. 기존 구성원은 `/me`로 현재 소속을 확인한 뒤 홈으로 이동하며 초대 수락을 다시 호출하지 않는다.
+
+
+운영 통합(2026-11-28): PostgreSQL main의 V1은 변경하지 않는다. V2는 기존 공간을 FAMILY로 보존하여 기존 초대·물품·단독 소유자의 다인가구 동작을 유지한다. 새 SINGLE은 클라이언트의 명시적 선택 또는 설정 변경으로만 생성한다.

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { BottomCTA } from "@toss/tds-mobile";
+import { BottomCTA } from "../components/BottomCTA";
 import { LogoMark } from "../components/CategoryIcon";
 
 export function StartPage() {
@@ -9,13 +9,14 @@ export function StartPage() {
       <div className="center">
         <div className="hero">
           <LogoMark size={112} />
-          <h1>함께 쓰는 생필품,<br />남은 수량을 같이 봐요</h1>
-          <p>공간을 만들어 가족이나 룸메이트를 초대하면<br />집에 뭐가 남았는지 모두가 바로 알 수 있어요.</p>
+          <h1>혼자도, 함께도<br />살림을 간편하게 관리해요</h1>
+          <p>나만의 생필품을 관리하거나<br />가족·동거인과 남은 수량을 함께 확인해요.</p>
+          <p>로그인 화면 없이 바로 시작해요.</p>
         </div>
       </div>
-      <BottomCTA.Single fixed onClick={() => navigate("/create")}>우리집 공간 만들기</BottomCTA.Single>
+      <BottomCTA.Single fixed onClick={() => navigate("/create")}>내 살림 시작하기</BottomCTA.Single>
       <div className="foot-link" style={{ position: "fixed", left: 0, right: 0, bottom: 96, zIndex: 1, color: "#191f28", fontSize: 14, fontWeight: 600 }}>
-        초대를 받았다면 받은 링크로 다시 열어 주세요
+        <button type="button" className="text-link" onClick={() => navigate("/join")}>초대로 참여하기</button>
       </div>
     </div>
   );

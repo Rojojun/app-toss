@@ -52,7 +52,12 @@ export async function request<T>(path: string, init: { method?: string; body?: J
     | { code?: string; message?: string; details?: Record<string, unknown> }
     | undefined;
 
-  if (response.ok) return body as T;
+  if (response.ok) {
+    if (!body || !response.headers.get("content-type")?.includes("application/json")) {
+      throw apiError(response.status, "INVALID_API_RESPONSE", "API 서버 응답이 올바르지 않아요. API 주소와 서버 실행 상태를 확인해 주세요.");
+    }
+    return body as T;
+  }
 
   if (response.status === 401 && canRetry && refresh) {
     await refresh();

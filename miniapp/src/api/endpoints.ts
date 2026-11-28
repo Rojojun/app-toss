@@ -2,7 +2,10 @@ import { request } from "./client";
 import type {
   Accepted,
   AuthResponse,
+  CreateHouseholdRequest,
   HouseholdDetail,
+  HouseholdType,
+  StartSingleHouseholdRequest,
   InvitationIssued,
   InvitationPreview,
   Item,
@@ -19,9 +22,17 @@ export const exchange = (code: string) => request<AuthResponse>("/auth/toss/exch
 export const getMe = () => request<Me>("/me");
 
 // 공간
-export const createHousehold = (name: string, nickname: string) =>
-  request<HouseholdDetail>("/households", { method: "POST", body: { name, nickname } });
+export const createHousehold = (input: CreateHouseholdRequest) =>
+  request<HouseholdDetail>("/households", { method: "POST", body: input });
 export const getHousehold = (id: string) => request<HouseholdDetail>(`/households/${id}`);
+export const changeHouseholdType = (id: string, householdType: HouseholdType) =>
+  request<HouseholdDetail>(`/households/${id}/type`, { method: "PATCH", body: { householdType } });
+export const startSingleHousehold = (id: string, input: StartSingleHouseholdRequest) =>
+  request<HouseholdDetail>(`/households/${id}/single-transition`, { method: "POST", body: input });
+export const executeHouseholdChange = (requestId: string, input: import("./types").HouseholdChangeRequest) =>
+  request<import("./types").HouseholdChangeResult>(`/household-changes/${enc(requestId)}`, { method: "PUT", body: input });
+export const getHouseholdChange = (requestId: string) =>
+  request<import("./types").HouseholdChangeResult>(`/household-changes/${enc(requestId)}`);
 export const renameHousehold = (id: string, name: string) =>
   request<HouseholdDetail>(`/households/${id}`, { method: "PATCH", body: { name } });
 export const changeNickname = (id: string, nickname: string) =>
