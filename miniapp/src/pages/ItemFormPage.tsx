@@ -1,27 +1,39 @@
+import { BottomCTA } from "../components/BottomCTA";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { BottomCTA, TextField, Top } from "@toss/tds-mobile";
+import { TextField, Top } from "@toss/tds-mobile";
 import { createItem, updateItem } from "../api/endpoints";
-import type { ItemCategory } from "../api/types";
-import { CategoryIcon } from "../components/CategoryIcon";
+import type { Item, ItemCategory } from "../api/types";
 import { QuantitySpinner } from "../components/QuantitySpinner";
 import { CATEGORIES } from "../lib/format";
 import { useCurrentHousehold, useItems } from "../hooks";
+import { QueryFailure } from "../components/QueryFailure";
 
-const UNITS = ["개", "롤", "팩", "병", "통", "봉", "장"] as const;
 
 export function ItemFormPage() {
   const { itemId } = useParams();
   const navigate = useNavigate();
+  const current = useCurrentHousehold();
+  const { household } = current;
+  const query = useItems(household?.id);
+  const existing = query.data?.find(entry => entry.id === itemId);
+  if (current.isError) return <QueryFailure title="내 공간을 확인하지 못했어요" onRetry={() => void current.retry()} onHome={() => navigate("/items")} />;
+  if (current.loading) return <div className="center">가구 정보를 불러오고 있어요.</div>;
+  if (!household) return <QueryFailure title="이 공간을 열 수 없어요" onRetry={() => void current.retry()} onHome={() => navigate("/items")} />;
+  if (itemId && query.isError) return <QueryFailure title="물품을 불러오지 못했어요" onRetry={() => void query.refetch()} onHome={() => navigate("/items")} />;
+  if (itemId && query.isPending) return <div className="center">물품 정보를 불러오고 있어요.</div>;
+  if (itemId && !existing) return <QueryFailure title="물품을 찾을 수 없어요" onRetry={() => void query.refetch()} onHome={() => navigate("/items")} />;
+  return <ItemEditor key={existing?.id ?? household.id} existing={existing} householdId={household.id} />;
+}
+
+function ItemEditor({ existing, householdId }: { readonly existing?: Item; readonly householdId: string }) {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { household } = useCurrentHousehold();
-  const existing = useItems(household?.id).data?.find((entry) => entry.id === itemId);
 
   const [name, setName] = useState(existing?.name ?? "");
   const [category, setCategory] = useState<ItemCategory>(existing?.category ?? "TOILETRIES");
   const [unit, setUnit] = useState(existing?.unit ?? "개");
-  const [customUnit, setCustomUnit] = useState(Boolean(existing?.unit && !UNITS.includes(existing.unit as typeof UNITS[number])));
   const [quantity, setQuantity] = useState(1);
   const [threshold, setThreshold] = useState(existing?.lowStockThreshold ?? 1);
 
@@ -37,10 +49,10 @@ export function ItemFormPage() {
             unit: unit.trim(),
             lowStockThreshold: threshold,
           })
-        : createItem(household!.id, { name: name.trim(), category, unit: unit.trim(), quantity, lowStockThreshold: threshold }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items", household?.id] });
-      navigate(-1);
+        : createItem(householdId, { name: name.trim(), category, unit: unit.trim(), quantity, lowStockThreshold: threshold }),
+    onSuccess: async (item) => {
+      await queryClient.invalidateQueries({ queryKey: ["items", householdId] });
+      navigate(`/items/${item.id}`, { replace: true });
     },
   });
 
@@ -48,42 +60,15 @@ export function ItemFormPage() {
     <div className="page">
       <Top title={<Top.TitleParagraph>{existing ? "물품 수정" : "물품 추가"}</Top.TitleParagraph>} />
       <div className="stack">
-        <TextField variant="box" label="이름" labelOption="sustain" placeholder="예시) 치약" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} />
+        <TextField variant="box" label="이름" aria-label="이름" labelOption="sustain" placeholder="예시) 치약" value={name} maxLength={100} onChange={(e) => setName(e.target.value)} />
         <div className="pad stack" style={{ gap: 8 }}>
-          <span className="muted">아이콘</span>
-          <div className="icon-grid">
-            {CATEGORIES.map((entry) => (
-              <button key={entry.value} type="button" className="icon-tile" aria-pressed={category === entry.value} onClick={() => setCategory(entry.value)}>
-                <CategoryIcon category={entry.value} size={44} />
-                <span>{entry.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="pad stack" style={{ gap: 8 }}>
-          <span className="muted">단위 (수량 뒤에 붙는 말)</span>
+          <span className="muted">종류</span>
           <div className="chips">
-            {UNITS.map((entry) => (
-              <button key={entry} type="button" className="chip" aria-pressed={!customUnit && unit === entry} onClick={() => { setCustomUnit(false); setUnit(entry); }}>
-                {entry}
-              </button>
-            ))}
-            <button type="button" className="chip" aria-pressed={customUnit} onClick={() => { setCustomUnit(true); if (UNITS.includes(unit as typeof UNITS[number])) setUnit(""); }}>
-              직접 입력
-            </button>
+            {CATEGORIES.map(entry => <button key={entry.value} type="button" className="chip" aria-pressed={category === entry.value} onClick={() => setCategory(entry.value)}>{entry.label}</button>)}
           </div>
         </div>
-        {customUnit && <TextField
-          variant="box"
-          label="단위 직접 입력"
-          labelOption="sustain"
-          placeholder="예시) 묶음, 상자"
-          value={unit}
-          maxLength={10}
-          hasError={unitInvalid}
-          help={unitInvalid ? "단위에는 숫자를 쓸 수 없어요. 수량은 아래에서 정해요." : undefined}
-          onChange={(e) => setUnit(e.target.value)}
-        />}
+        <TextField variant="box" label="단위" aria-label="단위" labelOption="sustain" placeholder="예시) 개" value={unit} maxLength={20} hasError={unitInvalid}
+          help={unitInvalid ? "단위에는 숫자를 쓸 수 없어요." : undefined} onChange={event => setUnit(event.target.value)} />
         {!existing && (
           <div className="kv">
             <span style={{ color: "inherit", fontWeight: 600 }}>지금 수량</span>
@@ -98,6 +83,7 @@ export function ItemFormPage() {
           <QuantitySpinner size="small" title="부족 기준" number={threshold} onNumberChange={setThreshold} />
         </div>
       </div>
+      {save.isError && <p className="note" role="alert">저장하지 못했어요. 입력한 내용을 확인하고 다시 시도해 주세요.</p>}
       <BottomCTA.Single fixed disabled={!name.trim() || !unit.trim() || unitInvalid || save.isPending} loading={save.isPending} onClick={() => save.mutate()}>
         저장
       </BottomCTA.Single>

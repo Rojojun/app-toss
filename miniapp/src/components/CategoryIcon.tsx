@@ -1,52 +1,17 @@
 import type { ItemCategory } from "../api/types";
+import { AppIcon } from "./AppIcon";
 import logoUrl from "../assets/logo.svg";
 
-const STYLE: Record<ItemCategory, { readonly bg: string; readonly fg: string; readonly glyph: JSX.Element }> = {
-  TOILETRIES: {
-    bg: "#E8F3FF",
-    fg: "#3182F6",
-    glyph: <path d="M12 3.5c3 3.8 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.2 5.5-10z" />,
-  },
-  CLEANING: {
-    bg: "#E9F9EE",
-    fg: "#1FBF5B",
-    glyph: <path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z" />,
-  },
-  LAUNDRY: {
-    bg: "#F3ECFF",
-    fg: "#8A4DFF",
-    glyph: (
-      <>
-        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
-        <path d="M7.5 13c1.5-2 3-2 4.5 0s3 2 4.5 0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-      </>
-    ),
-  },
-  KITCHEN: {
-    bg: "#FFF3E0",
-    fg: "#FF9F00",
-    glyph: (
-      <>
-        <path d="M4 11h16a8 8 0 0 1-16 0z" />
-        <rect x="9" y="5" width="6" height="3" rx="1.5" />
-      </>
-    ),
-  },
-  OTHER: {
-    bg: "#F2F4F6",
-    fg: "#8B95A1",
-    glyph: (
-      <>
-        <circle cx="5.5" cy="12" r="2.4" />
-        <circle cx="12" cy="12" r="2.4" />
-        <circle cx="18.5" cy="12" r="2.4" />
-      </>
-    ),
-  },
+const STYLE: Record<ItemCategory, { readonly bg: string; readonly fg: string; readonly icon: "droplets" | "sparkles" | "washingMachine" | "utensils" | "more" }> = {
+  TOILETRIES: { bg: "#E8F3FF", fg: "#3182F6", icon: "droplets" },
+  CLEANING: { bg: "#E9F9EE", fg: "#1FBF5B", icon: "sparkles" },
+  LAUNDRY: { bg: "#F3ECFF", fg: "#8A4DFF", icon: "washingMachine" },
+  KITCHEN: { bg: "#FFF3E0", fg: "#FF9F00", icon: "utensils" },
+  OTHER: { bg: "#F2F4F6", fg: "#8B95A1", icon: "more" },
 };
 
 export function CategoryIcon({ category, size = 40 }: { readonly category: ItemCategory; readonly size?: number }) {
-  const { bg, fg, glyph } = STYLE[category];
+  const { bg, fg, icon } = STYLE[category];
 
   return (
     <span
@@ -62,9 +27,7 @@ export function CategoryIcon({ category, size = 40 }: { readonly category: ItemC
         flex: "none",
       }}
     >
-      <svg width={size * 0.55} height={size * 0.55} viewBox="0 0 24 24" fill="currentColor">
-        {glyph}
-      </svg>
+      <AppIcon name={icon} size={size * 0.55} />
     </span>
   );
 }

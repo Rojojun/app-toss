@@ -9,6 +9,9 @@ import { ItemDetailPage } from "./pages/ItemDetailPage";
 import { ItemFormPage } from "./pages/ItemFormPage";
 import { MembersPage } from "./pages/MembersPage";
 import { InviteAcceptPage } from "./pages/InviteAcceptPage";
+import { SettingsPage } from "./pages/SettingsPage";
+import { JoinInvitationPage } from "./pages/JoinInvitationPage";
+import { QueryFailure } from "./components/QueryFailure";
 
 function Loading() {
   return (
@@ -19,7 +22,8 @@ function Loading() {
 }
 
 function Landing() {
-  const { loading, household } = useCurrentHousehold();
+  const { loading, household, isError, retry } = useCurrentHousehold();
+  if (isError) return <QueryFailure title="내 공간을 확인하지 못했어요" onRetry={() => void retry()} />;
   if (loading) return <Loading />;
   return <Navigate to={household ? "/items" : "/start"} replace />;
 }
@@ -53,7 +57,9 @@ export function App() {
       <Route path="/items/:itemId" element={<ItemDetailPage />} />
       <Route path="/items/:itemId/edit" element={<ItemFormPage />} />
       <Route path="/members" element={<MembersPage />} />
+      <Route path="/settings/:householdId" element={<SettingsPage />} />
       <Route path="/invite" element={<Invite />} />
+      <Route path="/join" element={<JoinInvitationPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

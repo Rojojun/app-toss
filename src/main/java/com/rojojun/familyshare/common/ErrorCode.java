@@ -12,6 +12,7 @@ public enum ErrorCode {
     INVITATION_NOT_FOUND(HttpStatus.NOT_FOUND),
     INVITATION_UNAVAILABLE(HttpStatus.GONE),
     VERSION_CONFLICT(HttpStatus.CONFLICT),
+    IDEMPOTENCY_CONFLICT(HttpStatus.CONFLICT),
     OWNER_TRANSFER_REQUIRED(HttpStatus.CONFLICT),
     HOUSEHOLD_NOT_EMPTY(HttpStatus.CONFLICT),
     // 502/504는 Cloudflare 같은 프록시가 본문을 자체 오류 페이지로 바꿔서 브라우저에서 CORS 오류처럼 보이므로 503을 쓴다.

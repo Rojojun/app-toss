@@ -44,6 +44,8 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
+    testCompileOnly("org.projectlombok:lombok")
+    testAnnotationProcessor("org.projectlombok:lombok")
     implementation("org.springframework.boot:spring-boot-starter-flyway")
     runtimeOnly("org.flywaydb:flyway-database-postgresql")
     runtimeOnly("org.postgresql:postgresql")
@@ -53,4 +55,18 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    val db = providers.environmentVariable("POSTGRES_TEST_URL")
+    inputs.property("postgresTestUrl", db.orElse(""))
+    outputs.upToDateWhen { !db.isPresent }
+    outputs.doNotCacheIf("PostgreSQL tests depend on an external database") { db.isPresent }
+}
+
+// 테스트 소스·H2로만 실행하는 로컬 UI 확인 서버. 운영 bootJar에는 포함되지 않는다.
+tasks.register<JavaExec>("previewServer") {
+    group = "application"
+    description = "Run an isolated loopback-only preview with disposable H2 data"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("com.rojojun.familyshare.preview.PreviewServer")
+    systemProperty("salim.preview.port", providers.gradleProperty("previewPort").orElse("18080").get())
+    dependsOn(tasks.testClasses)
 }

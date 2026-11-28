@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
   title: Family Share API
-  version: 0.1.0-draft
+  version: 0.2.0
   description: >-
-    가족 생필품 공동 관리 API 제안 계약. 문서에 정의된 대부분의 경로는 아직 구현되지 않았다.
+    가족 생필품 공동 관리 API 계약. SINGLE/FAMILY 유형 및 1인가구 분리 전환을 포함한다.
     공개 클라이언트가 anonKey 또는 userId를 신원 증명으로 제출하지 않는다.
 servers:
   - url: http://localhost:8080/api/v1
@@ -17,6 +17,49 @@ tags:
 security:
   - bearerAuth: []
 paths:
+  /household-changes/{requestId}:
+    parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    put:
+      tags: [Household]
+      operationId: executeHouseholdChange
+      summary: 동일 요청 번호로 복구 가능한 가구 변경
+      description: 같은 사용자와 번호의 같은 본문은 동일 불변 영수증을 반환한다. 다른 본문은 409 IDEMPOTENCY_CONFLICT. 기존 가구 정책과 원자적 변경 규칙을 적용한다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HouseholdChangeRequest'
+      responses:
+        '200':
+          description: 완료 또는 기존 완료 영수증
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HouseholdChangeResult'
+        '400': {description: 잘못된 요청}
+        '401': {description: 인증 필요}
+        '403': {description: 변경 권한 없음}
+        '404': {description: 원래 가구 또는 대상 구성원 없음}
+        '409': {description: 요청 번호 충돌 또는 변경 조건 충돌}
+    get:
+      tags: [Household]
+      operationId: getHouseholdChange
+      summary: 본인의 완료 영수증 조회
+      description: 404는 타인 요청 또는 아직 커밋되지 않은 요청도 포함한다. 미확인 요청은 동일 번호와 본문으로만 재시도한다.
+      responses:
+        '200':
+          description: 완료 시점의 불변 영수증
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HouseholdChangeResult'
+        '401': {description: 인증 필요}
+        '404': {description: 본인의 완료 영수증 없음}
   /auth/toss/exchange:
     post:
       tags: [Auth]
@@ -79,6 +122,8 @@ paths:
               $ref: '#/components/schemas/CreateHouseholdRequest'
             example:
               name: 우리 집 생필품
+              nickname: 나
+              householdType: FAMILY
       responses:
         '201':
           description: 생성된 공간
@@ -187,6 +232,101 @@ paths:
           $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/responses/ApiError'
+  /households/{householdId}/type:
+    parameters:
+      - $ref: '#/components/parameters/HouseholdId'
+    patch:
+      tags: [Household]
+      operationId: changeHouseholdType
+      summary: 현재 가구 유형 변경
+      description: >-
+        OWNER 전용. 동일 유형이면 변경과 초대 파기 없이 반환한다.
+        실제 변경 시 사용 가능한 초대를 무효화하고 유형 변경 사유를 보존한다. 구성원이 2명 이상인 FAMILY의 SINGLE 변경은
+        409 OWNER_TRANSFER_REQUIRED로 거절하며 single-transition을 사용한다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HouseholdTypeRequest'
+            example:
+              householdType: SINGLE
+      responses:
+        '200':
+          description: 변경된 현재 가구
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HouseholdDetail'
+        '400':
+          $ref: '#/components/responses/ApiError'
+        '403':
+          $ref: '#/components/responses/OwnerRequired'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: 구성원이 남아 있어 양도 전환 필요 (OWNER_TRANSFER_REQUIRED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          $ref: '#/components/responses/ApiError'
+  /households/{householdId}/single-transition:
+    parameters:
+      - $ref: '#/components/parameters/HouseholdId'
+    post:
+      tags: [Household]
+      operationId: startSingleHousehold
+      summary: 기존 가구에서 나와 새 1인가구 시작
+      description: >-
+        FAMILY의 현재 멤버 전용이며 다른 구성원이 있어야 한다.
+        OWNER는 다른 현재 멤버 newOwnerUserId를 필수로 지정한다.
+        상대 수락 없는 즉시 양도·본인 탈퇴·새 SINGLE 가구 생성을 한 트랜잭션에서 처리한다.
+        OWNER와 MEMBER 모두 분리 후 원래 FAMILY의 초대 코드를 유지한다.
+        MEMBER는 양도 대상을 생략하거나 null로 보내며, 원래 초대는 유지한다.
+        원래 가구 유형·물품·기록·남은 멤버는 유지한다. 혼자 남은 OWNER는 type API를 사용한다.
+        응답의 새 가구 ID를 현재 가구로 선택한다. 중복 전환 재요청은 멤버십이 없어 404이며
+        같은 성공 응답 재반환은 지원하지 않는다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartSingleHouseholdRequest'
+            example:
+              name: 나의 살림
+              nickname: 나
+              newOwnerUserId: 11111111-1111-4111-8111-111111111111
+      responses:
+        '201':
+          description: 생성된 새 SINGLE 가구
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HouseholdDetail'
+        '400':
+          description: 잘못된 이름·닉네임, 본인에게 양도, FAMILY가 아님 또는 혼자 남은 가구 (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: MEMBER가 양도 대상을 지정함 (OWNER_REQUIRED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: OWNER가 양도 대상을 지정하지 않음 (OWNER_TRANSFER_REQUIRED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          $ref: '#/components/responses/ApiError'
   /households/{householdId}/membership:
     parameters:
       - $ref: '#/components/parameters/HouseholdId'
@@ -268,7 +408,7 @@ paths:
       tags: [Invitation]
       operationId: createInvitation
       summary: 초대 발급
-      description: OWNER 전용. 원문 token은 생성 응답에서만 돌려준다.
+      description: FAMILY의 OWNER 전용. SINGLE이면 400 VALIDATION_ERROR. 원문 token은 생성 응답에서만 돌려준다.
       requestBody:
         required: true
         content:
@@ -338,7 +478,10 @@ paths:
       tags: [Invitation]
       operationId: acceptInvitation
       summary: 초대 수락
-      description: 유효한 초대에 대해 같은 사용자의 재시도는 200이며 횟수를 다시 차감하지 않는다.
+      description: >-
+        신규 가입은 FAMILY에서만 가능하며 SINGLE이면 400 VALIDATION_ERROR.
+        존재하는 초대로 이미 가입한 사용자가 재시도하면 200이며 횟수를 다시 차감하지 않는다.
+        삭제된 초대는 기존 멤버도 404. 취소·만료·횟수 소진 초대로 신규 가입은 410.
       requestBody:
         required: true
         content:
@@ -353,13 +496,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Membership'
+                $ref: '#/components/schemas/InvitationAccepted'
         '201':
           description: 새 멤버십 생성
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Membership'
+                $ref: '#/components/schemas/InvitationAccepted'
         '404':
           $ref: '#/components/responses/InvitationNotFound'
         '410':
@@ -724,7 +867,7 @@ components:
             $ref: '#/components/schemas/HouseholdSummary'
     HouseholdSummary:
       type: object
-      required: [id, name, myRole]
+      required: [id, name, householdType, myRole]
       properties:
         id:
           type: string
@@ -733,9 +876,39 @@ components:
           type: string
         myRole:
           $ref: '#/components/schemas/HouseholdRole'
+        householdType:
+          $ref: '#/components/schemas/HouseholdType'
     HouseholdRole:
       type: string
       enum: [OWNER, MEMBER]
+    HouseholdType:
+      type: string
+      enum: [SINGLE, FAMILY]
+    HouseholdTypeRequest:
+      type: object
+      required: [householdType]
+      properties:
+        householdType:
+          $ref: '#/components/schemas/HouseholdType'
+    StartSingleHouseholdRequest:
+      type: object
+      required: [name, nickname]
+      properties:
+        newOwnerUserId:
+          type: string
+          format: uuid
+          nullable: true
+          description: OWNER 필수, 본인 아닌 현재 멤버. MEMBER는 생략 또는 null.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 20
+          pattern: '\S'
     CreateHouseholdRequest:
       type: object
       required: [name, nickname]
@@ -750,6 +923,8 @@ components:
           minLength: 1
           maxLength: 20
           description: 이 공간에서 쓸 내 이름
+        householdType:
+          $ref: '#/components/schemas/HouseholdType'
     UpdateHouseholdRequest:
       type: object
       required: [name]
@@ -788,7 +963,7 @@ components:
           format: uuid
     HouseholdDetail:
       type: object
-      required: [id, name, myRole, myNickname, members, createdAt]
+      required: [id, name, householdType, myRole, myNickname, members, createdAt]
       properties:
         id:
           type: string
@@ -799,6 +974,8 @@ components:
           $ref: '#/components/schemas/HouseholdRole'
         myNickname:
           type: string
+        householdType:
+          $ref: '#/components/schemas/HouseholdType'
         members:
           type: array
           items:
@@ -806,6 +983,15 @@ components:
         createdAt:
           type: string
           format: date-time
+    InvitationAccepted:
+      type: object
+      required: [householdId, role]
+      properties:
+        householdId:
+          type: string
+          format: uuid
+        role:
+          $ref: '#/components/schemas/HouseholdRole'
     Membership:
       type: object
       required: [householdId, userId, nickname, role, joinedAt]
@@ -861,7 +1047,7 @@ components:
           example: 0
     InvitationPreview:
       type: object
-      required: [householdName, expiresAt, remainingUses]
+      required: [householdName, expiresAt, remainingUses, available, unavailableReason, alreadyMember, householdId]
       properties:
         householdName:
           type: string
@@ -870,6 +1056,43 @@ components:
           format: date-time
         remainingUses:
           type: integer
+        available: {type: boolean}
+        unavailableReason:
+          type: string
+          nullable: true
+          enum: [HOUSEHOLD_TYPE_CHANGED, REVOKED, EXPIRED, EXHAUSTED, NOT_FAMILY]
+        alreadyMember: {type: boolean}
+        householdId:
+          type: string
+          format: uuid
+          nullable: true
+          description: 인증된 현재 구성원에게만 제공
+    HouseholdChangeRequest:
+      type: object
+      required: [householdId, kind]
+      description: CHANGE_TYPE은 householdType만, START_SINGLE은 name/nickname 및 가구장인 경우 newOwnerUserId가 필요하다. 다른 종류의 필드는 null/생략한다.
+      properties:
+        householdId: {type: string, format: uuid}
+        kind: {type: string, enum: [CHANGE_TYPE, START_SINGLE]}
+        householdType: {type: string, enum: [SINGLE, FAMILY], nullable: true}
+        newOwnerUserId: {type: string, format: uuid, nullable: true}
+        name: {type: string, minLength: 1, maxLength: 100, nullable: true}
+        nickname: {type: string, minLength: 1, maxLength: 20, nullable: true}
+    HouseholdChangeResult:
+      type: object
+      required: [requestId, sourceHouseholdId, kind, householdId, householdName, householdType, myRole, myNickname, departed, recipientNickname, completedAt]
+      properties:
+        requestId: {type: string, format: uuid}
+        sourceHouseholdId: {type: string, format: uuid}
+        kind: {type: string, enum: [CHANGE_TYPE, START_SINGLE]}
+        householdId: {type: string, format: uuid}
+        householdName: {type: string}
+        householdType: {type: string, enum: [SINGLE, FAMILY]}
+        myRole: {type: string, enum: [OWNER]}
+        myNickname: {type: string}
+        departed: {type: boolean}
+        recipientNickname: {type: string, nullable: true}
+        completedAt: {type: string, format: date-time}
     CreateItemRequest:
       type: object
       required: [name, category, unit, quantity, lowStockThreshold]

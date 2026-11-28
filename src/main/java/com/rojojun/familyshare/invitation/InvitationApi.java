@@ -29,8 +29,10 @@ public class InvitationApi {
     }
 
     @GetMapping("/invitations/{token}")
-    public ResponseEntity<InvitationDto.PreviewResponse> preview(@PathVariable String token) {
-        return ResponseEntity.ok(InvitationDto.PreviewResponse.from(invitationService.preview(token)));
+    public ResponseEntity<InvitationDto.PreviewResponse> preview(@PathVariable String token,
+                                                               @AuthenticationPrincipal CustomPrincipal principal) {
+        return ResponseEntity.ok(InvitationDto.PreviewResponse.from(
+                invitationService.preview(token, principal == null ? null : principal.userId())));
     }
 
     @PostMapping("/invitations/{token}/accept")

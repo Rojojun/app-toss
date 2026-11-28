@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getTossShareLink, share } from "@apps-in-toss/web-framework";
 import { Badge, Button, ConfirmDialog, ListRow, SegmentedControl, TextButton, TextField, Top, useBottomSheet, useDialog, useToast } from "@toss/tds-mobile";
@@ -14,10 +14,12 @@ import {
 } from "../api/endpoints";
 import type { InvitationIssued, Member } from "../api/types";
 import { APP_NAME } from "../config";
+import { AppIcon } from "../components/AppIcon";
 import { Avatar } from "../components/CategoryIcon";
 import { formatDay } from "../lib/format";
 import { useCurrentHousehold, useHousehold } from "../hooks";
 import { useSession } from "../session";
+import { QueryFailure } from "../components/QueryFailure";
 
 const HOURS = [1, 24, 168] as const;
 const USES = [1, 3, 5, 10] as const;
@@ -65,14 +67,14 @@ function TransferSheet({ members, onPick }: { readonly members: ReadonlyArray<Me
           onClick={() => onPick(member)}
           left={<Avatar name={member.nickname} seed={index} />}
           contents={<ListRow.Texts type="1RowTypeA" top={member.nickname} />}
-          right={<span aria-hidden style={{ color: "#b0b8c1", fontSize: 20 }}>›</span>}
+          right={<AppIcon name="chevronRight" />}
         />
       ))}
     </div>
   );
 }
 
-type Issued = { readonly invitation: InvitationIssued; readonly link: string; readonly hours: number };
+type Issued = { readonly invitation: InvitationIssued; readonly link: string | null; readonly hours: number };
 
 // 8-a 만들기 → 8-b 완료. 만든 직후에만 전체 링크를 볼 수 있어서 같은 시트 안에서 두 단계로 보여 준다.
 function InviteSheet({ householdId, householdName, onClose }: { readonly householdId: string; readonly householdName: string; readonly onClose: () => void }) {
@@ -81,46 +83,78 @@ function InviteSheet({ householdId, householdName, onClose }: { readonly househo
   const [uses, setUses] = useState<number>(3);
   const [issued, setIssued] = useState<Issued | null>(null);
   const [busy, setBusy] = useState(false);
+  const [linkError, setLinkError] = useState(false);
+  const [revokeError, setRevokeError] = useState(false);
+  const [revoked, setRevoked] = useState(false);
+  const inFlight = useRef(false);
+
+  const makeLink = async (value: Issued) => {
+    setLinkError(false);
+    try {
+      const link = await getTossShareLink(`intoss://${APP_NAME}/invite?token=${encodeURIComponent(value.invitation.token)}`);
+      setIssued({ ...value, link });
+    } catch { setLinkError(true); }
+  };
+  const retryLink = async () => {
+    if (!issued || inFlight.current) return;
+    inFlight.current = true; setBusy(true);
+    try { await makeLink(issued); }
+    finally { inFlight.current = false; setBusy(false); }
+  };
 
   const issue = async () => {
-    setBusy(true);
+    if (inFlight.current) return;
+    inFlight.current = true; setBusy(true);
     try {
       const invitation = await createInvitation(householdId, hours, uses);
-      const link = await getTossShareLink(`intoss://${APP_NAME}/invite?token=${encodeURIComponent(invitation.token)}`);
-      setIssued({ invitation, link, hours });
+      const value = { invitation, link: null, hours };
+      setIssued(value);
+      await makeLink(value);
     } catch {
       openToast("링크를 만들지 못했어요. 잠시 후 다시 시도해 주세요.");
     } finally {
-      setBusy(false);
+      inFlight.current = false; setBusy(false);
     }
   };
 
   const shareLink = (link: string) =>
     share({ message: `'${householdName}'에 초대해요. 같이 남은 수량을 확인해요! ${link}` }).catch(() => openToast("공유하지 못했어요."));
 
-  const copy = (link: string) =>
-    navigator.clipboard.writeText(link).then(
-      () => openToast("링크를 복사했어요."),
-      () => openToast("복사하지 못했어요."),
-    );
+  const copy = async (link: string) => {
+    try { await navigator.clipboard.writeText(link); openToast("링크를 복사했어요."); }
+    catch { openToast("복사하지 못했어요."); }
+  };
 
   const revoke = async (id: string) => {
-    await revokeInvitation(householdId, id).catch(() => openToast("취소하지 못했어요."));
-    onClose();
+    if (inFlight.current) return;
+    inFlight.current = true; setBusy(true); setRevokeError(false);
+    try { await revokeInvitation(householdId, id); setRevoked(true); }
+    catch { setRevokeError(true); }
+    finally { inFlight.current = false; setBusy(false); }
   };
+
+  if (revoked) return <div className="stack" style={{ paddingBottom: 24 }}>
+    <h3 className="sheet-title">초대 링크를 취소했어요</h3>
+    <p className="muted pad">이 링크로는 더 이상 참여할 수 없어요.</p>
+    <div className="pad"><Button display="block" onClick={onClose}>멤버로 돌아가기</Button></div>
+    <div className="pad"><Button variant="weak" display="block" onClick={() => { setIssued(null); setRevoked(false); setLinkError(false); }}>새 링크 만들기</Button></div>
+  </div>;
 
   if (issued)
     return (
       <div className="stack" style={{ paddingBottom: 24 }}>
         <h3 className="sheet-title">링크가 만들어졌어요</h3>
         <p className="muted pad" style={{ margin: 0 }}>{HOUR_LABEL[issued.hours]} 동안, 최대 {issued.invitation.maxUses}명이 참여할 수 있어요.</p>
-        <div className="link-box">{issued.link}</div>
+        {issued.link && <div className="link-box">{issued.link}</div>}
+        {linkError && <div className="pad" role="alert">초대는 발급됐지만 공유 링크를 준비하지 못했어요. 새로 발급하지 않고 다시 시도해 주세요.</div>}
+        {!issued.link && <div className="pad"><Button display="block" disabled={busy} loading={busy} onClick={retryLink}>공유 링크 다시 준비</Button></div>}
+        {revokeError && <p className="pad" role="alert">취소하지 못했어요. 링크는 유지돼요. 다시 취소해 주세요.</p>}
         <div className="pad row">
-          <div className="grow"><Button display="block" onClick={() => shareLink(issued.link)}>공유하기</Button></div>
-          <Button variant="weak" onClick={() => copy(issued.link)}>복사</Button>
+          <div className="grow"><Button display="block" disabled={!issued.link || busy} onClick={() => issued.link && shareLink(issued.link)}>공유하기</Button></div>
+          <Button variant="weak" disabled={!issued.link || busy} onClick={() => issued.link && copy(issued.link)}>복사</Button>
         </div>
         <div className="foot-link">
-          <TextButton size="small" color="#f04452" onClick={() => revoke(issued.invitation.id)}>이 링크 취소하기</TextButton>
+          <TextButton size="small" color="#f04452" disabled={busy} onClick={() => revoke(issued.invitation.id)}>{revokeError ? "다시 취소하기" : "이 링크 취소하기"}</TextButton>
         </div>
       </div>
     );
@@ -151,8 +185,10 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
   const { openConfirm } = useDialog();
   const sheet = useBottomSheet();
   const session = useSession();
-  const { household } = useCurrentHousehold();
-  const detail = useHousehold(household?.id).data;
+  const current = useCurrentHousehold();
+  const { household } = current;
+  const detailQuery = useHousehold(household?.id);
+  const detail = detailQuery.data;
   const opened = useRef(false);
 
   const refresh = () => Promise.all([
@@ -165,18 +201,27 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
     onError: () => openToast("처리하지 못했어요. 잠시 후 다시 시도해 주세요."),
   });
 
-  const showInvite = () =>
-    detail && sheet.open({
+  const showInvite = () => {
+    if (!detail || detail.myRole !== "OWNER") return;
+    if (detail.householdType === "SINGLE") {
+      navigate(`/settings/${detail.id}`);
+      return;
+    }
+    sheet.open({
       children: <InviteSheet householdId={detail.id} householdName={detail.name} onClose={sheet.close} />,
       onClose: sheet.close,
     });
+  };
 
   useEffect(() => {
-    if (openInvite && detail && !opened.current) {
-      opened.current = true;
-      showInvite();
+    if (openInvite && detail && !detailQuery.isFetching && !detailQuery.isError && !opened.current) {
+      const timer = window.setTimeout(() => {
+        opened.current = true;
+        showInvite();
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
-  }, [openInvite, detail]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [openInvite, detail, detailQuery.isFetching, detailQuery.isError]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const showNickname = () =>
     sheet.open({
@@ -200,7 +245,10 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
     navigate("/", { replace: true });
   };
 
-  if (!detail || session.status !== "ready") return <div className="page" />;
+  if (current.isError) return <QueryFailure title="내 공간을 확인하지 못했어요" onRetry={() => void current.retry()} />;
+  if (detailQuery.isError) return <QueryFailure title="멤버 정보를 불러오지 못했어요" onRetry={() => void detailQuery.refetch()} onHome={() => navigate("/items")} />;
+  if (!household && !current.loading) return <div className="center"><p>참여 중인 공간이 없어요.</p><Button onClick={() => navigate("/start")}>살림 시작하기</Button></div>;
+  if (!detail || session.status !== "ready") return <div className="center">멤버 정보를 불러오고 있어요.</div>;
   const isOwner = detail.myRole === "OWNER";
   const alone = detail.members.length === 1;
   const others = detail.members.filter((member) => member.userId !== session.userId);
@@ -256,7 +304,7 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
           })
         }
       >
-        ⋯
+        <AppIcon name="more" />
       </button>
     );
   };
@@ -264,6 +312,11 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
   return (
     <div className="page">
       <Top title={<Top.TitleParagraph>멤버 {detail.members.length}명</Top.TitleParagraph>} />
+      <Link className="members-settings-link" to={`/settings/${detail.id}`}>
+        <span className="members-settings-icon"><AppIcon name="settings" size={22} /></span>
+        <span className="members-settings-copy"><strong>내 설정</strong><span>{detail.householdType === "SINGLE" ? "1인가구" : "다인가구"} · 가구 유형 변경</span></span>
+        <AppIcon name="chevronRight" />
+      </Link>
       {detail.members.map((member, index) => {
         const mine = member.userId === session.userId;
         return (
@@ -292,8 +345,8 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
           <div className="divider" />
           <ListRow
             onClick={showInvite}
-            contents={<ListRow.Texts type="2RowTypeA" top="초대 링크 만들기" bottom="가족이나 룸메이트를 초대해요" />}
-            right={<span aria-hidden style={{ color: "#b0b8c1", fontSize: 20 }}>›</span>}
+            contents={<ListRow.Texts type="2RowTypeA" top={detail.householdType === "SINGLE" ? "다인가구로 바꾸고 초대하기" : "초대 링크 만들기"} bottom={detail.householdType === "SINGLE" ? "먼저 설정에서 가구 유형을 변경해 주세요" : "가족이나 룸메이트를 초대해요"} />}
+            right={<AppIcon name="chevronRight" />}
           />
         </>
       )}

@@ -1,0 +1,4439 @@
+{
+  "version": 3,
+  "date": "2026-11-27",
+  "target": "http://localhost:9001",
+  "reviewStatus": "기획·디자인 검토본 / 제품 승인 아님",
+  "groups": {
+    "G": "09 · 작은 화면과 큰 글자"
+  },
+  "tokens": {
+    "selected": "#F2F8FF",
+    "ink": "#191F28",
+    "body": "#4E5968",
+    "muted": "#6B7684",
+    "line": "#E5E8EB",
+    "surface": "#F2F4F6",
+    "blue": "#3182F6",
+    "deep": "#1B64DA",
+    "weak": "#E8F3FF",
+    "white": "#FFFFFF",
+    "warning": "#FFF6E7",
+    "amber": "#80530A",
+    "red": "#D12939",
+    "redWeak": "#FFEEEE"
+  },
+  "screens": [
+    {
+      "id": "A04@320",
+      "name": "공간 이름과 내 이름 · 320",
+      "group": "G",
+      "title": "내 살림 공간의\n이름을 지어주세요",
+      "subtitle": "선택한 유형 · 1인가구",
+      "body": [
+        {
+          "type": "field",
+          "label": "공간 이름",
+          "value": "나의 살림",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "field",
+          "label": "이 공간에서 쓸 내 이름",
+          "value": "준",
+          "help": "멤버들에게 이 이름으로 보여요.",
+          "error": false
+        },
+        {
+          "type": "notice",
+          "title": "혼자 관리하는 공간이에요",
+          "text": "누군가를 초대하려면 다인가구로 변경해 주세요.",
+          "tone": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "label": "내 살림 시작하기",
+          "target": "B02",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "유형 다시 고르기",
+          "target": "A03",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes-v2.html",
+        "docs/09-household-v2-requirements.md"
+      ],
+      "issues": [
+        "ROJ-17"
+      ],
+      "gaps": [
+        "G01"
+      ],
+      "backTarget": "A03",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 844,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 82,
+          "text": "내 살림 공간의\n이름을 지어주세요",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 198,
+          "w": 272,
+          "h": 22,
+          "text": "선택한 유형 · 1인가구",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 236,
+          "w": 272,
+          "h": 21,
+          "text": "공간 이름",
+          "size": 13,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 273,
+          "w": 272,
+          "h": 53,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 287,
+          "w": 242,
+          "h": 25,
+          "text": "나의 살림",
+          "size": 16,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 338,
+          "w": 272,
+          "h": 21,
+          "text": "이 공간에서 쓸 내 이름",
+          "size": 13,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 375,
+          "w": 272,
+          "h": 53,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 389,
+          "w": 242,
+          "h": 25,
+          "text": "준",
+          "size": 16,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 440,
+          "w": 272,
+          "h": 19,
+          "text": "멤버들에게 이 이름으로 보여요.",
+          "size": 12,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 475,
+          "w": 272,
+          "h": 108,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 491,
+          "w": 240,
+          "h": 24,
+          "text": "혼자 관리하는 공간이에요",
+          "size": 15,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 523,
+          "w": 240,
+          "h": 44,
+          "text": "누군가를 초대하려면 다인가구로\n변경해 주세요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 615,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 내 살림 시작하기"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 629,
+          "w": 248,
+          "h": 25,
+          "text": "내 살림 시작하기",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 내 살림 시작하기"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 680,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 유형 다시 고르기"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 694,
+          "w": 248,
+          "h": 25,
+          "text": "유형 다시 고르기",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 유형 다시 고르기"
+        }
+      ],
+      "links": [],
+      "contentBottom": 745,
+      "width": 320,
+      "height": 844,
+      "sourceScreen": "A04"
+    },
+    {
+      "id": "B01@320",
+      "name": "부족 목록 · 320",
+      "group": "G",
+      "title": "우리집",
+      "subtitle": "다인가구 · 멤버 4명",
+      "body": [
+        {
+          "type": "summary",
+          "title": "부족한 물품 2개",
+          "text": "전체 물품 5개"
+        },
+        {
+          "type": "tabs",
+          "labels": [
+            "부족 2",
+            "전체 5"
+          ]
+        },
+        {
+          "type": "stockrow",
+          "name": "치약",
+          "quantity": 1,
+          "unit": "개",
+          "threshold": 2
+        },
+        {
+          "type": "stockrow",
+          "name": "주방세제",
+          "quantity": 0,
+          "unit": "개",
+          "threshold": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "현재 재고와 변경할 수량은 달라요."
+        }
+      ],
+      "actions": [
+        {
+          "label": "물품 추가",
+          "target": "C01",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "공간 선택",
+          "target": "B06",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-37",
+        "ROJ-31"
+      ],
+      "gaps": [
+        "G02"
+      ],
+      "backTarget": null,
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 859,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 41,
+          "text": "우리집",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 157,
+          "w": 272,
+          "h": 22,
+          "text": "다인가구 · 멤버 4명",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 195,
+          "w": 272,
+          "h": 86,
+          "color": "#E8F3FF",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 211,
+          "w": 240,
+          "h": 24,
+          "text": "부족한 물품 2개",
+          "size": 15,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 243,
+          "w": 240,
+          "h": 22,
+          "text": "전체 물품 5개",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 297,
+          "w": 272,
+          "h": 22,
+          "text": "부족 2",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 335,
+          "w": 272,
+          "h": 22,
+          "text": "전체 5",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 373,
+          "w": 272,
+          "h": 27,
+          "text": "치약",
+          "size": 17,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 416,
+          "w": 272,
+          "h": 22,
+          "text": "현재 재고 1개 · 부족 기준 2개",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 454,
+          "w": 272,
+          "h": 22,
+          "text": "변경량 1 · − 사용 / + 추가",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 492,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 512,
+          "w": 272,
+          "h": 27,
+          "text": "주방세제",
+          "size": 17,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 555,
+          "w": 272,
+          "h": 22,
+          "text": "현재 재고 0개 · 부족 기준 1개",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 593,
+          "w": 272,
+          "h": 22,
+          "text": "변경량 1 · − 사용 / + 추가",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 631,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 651,
+          "w": 272,
+          "h": 22,
+          "text": "현재 재고와 변경할 수량은 달라요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 705,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 물품 추가"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 719,
+          "w": 248,
+          "h": 25,
+          "text": "물품 추가",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 물품 추가"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 770,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 공간 선택"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 784,
+          "w": 248,
+          "h": 25,
+          "text": "공간 선택",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 공간 선택"
+        }
+      ],
+      "links": [],
+      "contentBottom": 835,
+      "width": 320,
+      "height": 859,
+      "sourceScreen": "B01"
+    },
+    {
+      "id": "C01@320",
+      "name": "물품 등록 · 320",
+      "group": "G",
+      "title": "물품 추가",
+      "subtitle": "현재 공간 · 우리집",
+      "body": [
+        {
+          "type": "field",
+          "label": "이름",
+          "value": "치약",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "chips",
+          "labels": [
+            "욕실",
+            "청소",
+            "세탁",
+            "주방",
+            "기타"
+          ]
+        },
+        {
+          "type": "field",
+          "label": "단위",
+          "value": "개",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "row",
+          "title": "지금 수량",
+          "text": "2개",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "부족 기준",
+          "text": "1개",
+          "icon": "none"
+        },
+        {
+          "type": "paragraph",
+          "text": "부족 기준 이하가 되면 부족으로 표시돼요."
+        }
+      ],
+      "actions": [
+        {
+          "label": "저장",
+          "target": "C02",
+          "kind": "primary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-36"
+      ],
+      "gaps": [
+        "G14"
+      ],
+      "backTarget": "B01",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 950,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 41,
+          "text": "물품 추가",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 157,
+          "w": 272,
+          "h": 22,
+          "text": "현재 공간 · 우리집",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 195,
+          "w": 272,
+          "h": 21,
+          "text": "이름",
+          "size": 13,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 232,
+          "w": 272,
+          "h": 53,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 246,
+          "w": 242,
+          "h": 25,
+          "text": "치약",
+          "size": 16,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 297,
+          "w": 272,
+          "h": 22,
+          "text": "욕실",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 335,
+          "w": 272,
+          "h": 22,
+          "text": "청소",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 373,
+          "w": 272,
+          "h": 22,
+          "text": "세탁",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 411,
+          "w": 272,
+          "h": 22,
+          "text": "주방",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 449,
+          "w": 272,
+          "h": 22,
+          "text": "기타",
+          "size": 14,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 487,
+          "w": 272,
+          "h": 21,
+          "text": "단위",
+          "size": 13,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 524,
+          "w": 272,
+          "h": 53,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 538,
+          "w": 242,
+          "h": 25,
+          "text": "개",
+          "size": 16,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 589,
+          "w": 272,
+          "h": 24,
+          "text": "지금 수량",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 629,
+          "w": 272,
+          "h": 22,
+          "text": "2개",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 667,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 687,
+          "w": 272,
+          "h": 24,
+          "text": "부족 기준",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 727,
+          "w": 272,
+          "h": 22,
+          "text": "1개",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 765,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 785,
+          "w": 272,
+          "h": 44,
+          "text": "부족 기준 이하가 되면 부족으로\n표시돼요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 861,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 저장"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 875,
+          "w": 248,
+          "h": 25,
+          "text": "저장",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 저장"
+        }
+      ],
+      "links": [],
+      "contentBottom": 926,
+      "width": 320,
+      "height": 950,
+      "sourceScreen": "C01"
+    },
+    {
+      "id": "C02@320",
+      "name": "물품 상세 · 320",
+      "group": "G",
+      "title": "치약",
+      "subtitle": "욕실",
+      "body": [
+        {
+          "type": "quantity",
+          "value": 2,
+          "unit": "개",
+          "low": false
+        },
+        {
+          "type": "delta",
+          "value": 1,
+          "current": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "가운데 숫자는 변경할 수량이에요.\n− 사용 · + 추가 · 숫자를 눌러 변경"
+        },
+        {
+          "type": "row",
+          "title": "부족 기준",
+          "text": "1개",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "변경 이력",
+          "text": "엄마 · 3 → 2 · 오늘 14:02",
+          "icon": "none"
+        }
+      ],
+      "actions": [
+        {
+          "label": "다 썼어요",
+          "target": "C10",
+          "kind": "secondary",
+          "disabled": false
+        },
+        {
+          "label": "물품 수정",
+          "target": "C03",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-37"
+      ],
+      "gaps": [
+        "G02"
+      ],
+      "backTarget": "B01",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 844,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 41,
+          "text": "치약",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 157,
+          "w": 272,
+          "h": 22,
+          "text": "욕실",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 195,
+          "w": 272,
+          "h": 22,
+          "text": "지금 남은 수량",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 233,
+          "w": 272,
+          "h": 66,
+          "text": "2개",
+          "size": 42,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 315,
+          "w": 272,
+          "h": 28,
+          "text": "변경량 1",
+          "size": 18,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 359,
+          "w": 272,
+          "h": 19,
+          "text": "− 사용 수량 입력 + 추가",
+          "size": 12,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 394,
+          "w": 272,
+          "h": 44,
+          "text": "가운데 숫자는 변경할 수량이에요.\n− 사용 · + 추가 · 숫자를 눌러 변경",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 454,
+          "w": 272,
+          "h": 24,
+          "text": "부족 기준",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 494,
+          "w": 272,
+          "h": 22,
+          "text": "1개",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 532,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 552,
+          "w": 272,
+          "h": 24,
+          "text": "변경 이력",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 592,
+          "w": 272,
+          "h": 22,
+          "text": "엄마 · 3 → 2 · 오늘 14:02",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 630,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 666,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 다 썼어요"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 680,
+          "w": 248,
+          "h": 25,
+          "text": "다 썼어요",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 다 썼어요"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 731,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 물품 수정"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 745,
+          "w": 248,
+          "h": 25,
+          "text": "물품 수정",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 물품 수정"
+        }
+      ],
+      "links": [],
+      "contentBottom": 796,
+      "width": 320,
+      "height": 844,
+      "sourceScreen": "C02"
+    },
+    {
+      "id": "D02@320",
+      "name": "초대 수락 · 320",
+      "group": "G",
+      "title": "우리집에\n초대받았어요",
+      "subtitle": "참여하면 물품과 남은 수량을 함께 볼 수 있어요.",
+      "body": [
+        {
+          "type": "field",
+          "label": "이 공간에서 쓸 내 이름",
+          "value": "준",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "notice",
+          "title": "참여하기를 누르면 함께 관리해요",
+          "text": "링크를 확인하는 동안에는 아직 구성원이 아니에요.",
+          "tone": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "label": "참여하기",
+          "target": "B01",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "나중에",
+          "target": "A01",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-34"
+      ],
+      "gaps": [],
+      "backTarget": "D01",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 844,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 82,
+          "text": "우리집에\n초대받았어요",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 198,
+          "w": 272,
+          "h": 44,
+          "text": "참여하면 물품과 남은 수량을 함께 볼 수\n있어요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 258,
+          "w": 272,
+          "h": 21,
+          "text": "이 공간에서 쓸 내 이름",
+          "size": 13,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 295,
+          "w": 272,
+          "h": 53,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 309,
+          "w": 242,
+          "h": 25,
+          "text": "준",
+          "size": 16,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 360,
+          "w": 272,
+          "h": 108,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 376,
+          "w": 240,
+          "h": 24,
+          "text": "참여하기를 누르면 함께 관리해요",
+          "size": 15,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 408,
+          "w": 240,
+          "h": 44,
+          "text": "링크를 확인하는 동안에는 아직\n구성원이 아니에요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 500,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 참여하기"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 514,
+          "w": 248,
+          "h": 25,
+          "text": "참여하기",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 참여하기"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 565,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 나중에"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 579,
+          "w": 248,
+          "h": 25,
+          "text": "나중에",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 나중에"
+        }
+      ],
+      "links": [],
+      "contentBottom": 630,
+      "width": 320,
+      "height": 844,
+      "sourceScreen": "D02"
+    },
+    {
+      "id": "E05@320",
+      "name": "가구장 분리 최종 확인 · 320",
+      "group": "G",
+      "title": "우리집을 나와\n1인가구를 시작할까요?",
+      "subtitle": "아직 변경되지 않았어요.",
+      "body": [
+        {
+          "type": "row",
+          "title": "새 가구장",
+          "text": "민지",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "내 소속",
+          "text": "빈 새 1인가구",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "기존 물품·기록",
+          "text": "우리집에 유지",
+          "icon": "none"
+        },
+        {
+          "type": "notice",
+          "title": "기존 가구는 그대로예요",
+          "text": "남은 구성원의 물품·기록·초대 코드는 유지돼요. 다른 공간의 소속도 바뀌지 않아요.",
+          "tone": "info"
+        }
+      ],
+      "actions": [
+        {
+          "label": "양도하고 1인가구 시작",
+          "target": "E11",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "취소",
+          "target": "E01",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes-v2.html",
+        "docs/09-household-v2-requirements.md"
+      ],
+      "issues": [
+        "ROJ-19"
+      ],
+      "gaps": [
+        "G05"
+      ],
+      "backTarget": "E04",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 887,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 123,
+          "text": "우리집을 나와\n1인가구를\n시작할까요?",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 239,
+          "w": 272,
+          "h": 22,
+          "text": "아직 변경되지 않았어요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 277,
+          "w": 272,
+          "h": 24,
+          "text": "새 가구장",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 317,
+          "w": 272,
+          "h": 22,
+          "text": "민지",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 355,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 375,
+          "w": 272,
+          "h": 24,
+          "text": "내 소속",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 415,
+          "w": 272,
+          "h": 22,
+          "text": "빈 새 1인가구",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 453,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 473,
+          "w": 272,
+          "h": 24,
+          "text": "기존 물품·기록",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 513,
+          "w": 272,
+          "h": 22,
+          "text": "우리집에 유지",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 551,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 571,
+          "w": 272,
+          "h": 130,
+          "color": "#E8F3FF",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 587,
+          "w": 240,
+          "h": 24,
+          "text": "기존 가구는 그대로예요",
+          "size": 15,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 619,
+          "w": 240,
+          "h": 66,
+          "text": "남은 구성원의 물품·기록·초대\n코드는 유지돼요. 다른 공간의\n소속도 바뀌지 않아요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 733,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 양도하고 1인가구 시작"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 747,
+          "w": 248,
+          "h": 25,
+          "text": "양도하고 1인가구 시작",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 양도하고 1인가구 시작"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 798,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 취소"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 812,
+          "w": 248,
+          "h": 25,
+          "text": "취소",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 취소"
+        }
+      ],
+      "links": [],
+      "contentBottom": 863,
+      "width": 320,
+      "height": 887,
+      "sourceScreen": "E05"
+    },
+    {
+      "id": "E06@320",
+      "name": "구성원 분리 최종 확인 · 320",
+      "group": "G",
+      "title": "우리집에서 나와\n혼자 관리할까요?",
+      "subtitle": "현재 공간 · 우리집 · 구성원",
+      "body": [
+        {
+          "type": "row",
+          "title": "내 소속",
+          "text": "빈 새 1인가구",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "우리집 가구장",
+          "text": "변경 없음",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "기존 물품·기록",
+          "text": "우리집에 유지",
+          "icon": "none"
+        },
+        {
+          "type": "notice",
+          "title": "기존 가구는 그대로예요",
+          "text": "남은 구성원의 물품·기록·초대 코드는 유지돼요. 다른 공간의 소속도 바뀌지 않아요.",
+          "tone": "info"
+        }
+      ],
+      "actions": [
+        {
+          "label": "나와서 1인가구 시작",
+          "target": "E18",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "취소",
+          "target": "D12",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes-v2.html",
+        "docs/09-household-v2-requirements.md"
+      ],
+      "issues": [
+        "ROJ-19"
+      ],
+      "gaps": [
+        "G06"
+      ],
+      "backTarget": "E08",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 846,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 82,
+          "text": "우리집에서 나와\n혼자 관리할까요?",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 198,
+          "w": 272,
+          "h": 22,
+          "text": "현재 공간 · 우리집 · 구성원",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 236,
+          "w": 272,
+          "h": 24,
+          "text": "내 소속",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 276,
+          "w": 272,
+          "h": 22,
+          "text": "빈 새 1인가구",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 314,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 334,
+          "w": 272,
+          "h": 24,
+          "text": "우리집 가구장",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 374,
+          "w": 272,
+          "h": 22,
+          "text": "변경 없음",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 412,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 432,
+          "w": 272,
+          "h": 24,
+          "text": "기존 물품·기록",
+          "size": 15,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 472,
+          "w": 272,
+          "h": 22,
+          "text": "우리집에 유지",
+          "size": 14,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 510,
+          "w": 272,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 530,
+          "w": 272,
+          "h": 130,
+          "color": "#E8F3FF",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 546,
+          "w": 240,
+          "h": 24,
+          "text": "기존 가구는 그대로예요",
+          "size": 15,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 578,
+          "w": 240,
+          "h": 66,
+          "text": "남은 구성원의 물품·기록·초대\n코드는 유지돼요. 다른 공간의\n소속도 바뀌지 않아요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 692,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 나와서 1인가구 시작"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 706,
+          "w": 248,
+          "h": 25,
+          "text": "나와서 1인가구 시작",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 나와서 1인가구 시작"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 757,
+          "w": 272,
+          "h": 53,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 취소"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 771,
+          "w": 248,
+          "h": 25,
+          "text": "취소",
+          "size": 16,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 취소"
+        }
+      ],
+      "links": [],
+      "contentBottom": 822,
+      "width": 320,
+      "height": 846,
+      "sourceScreen": "E06"
+    },
+    {
+      "id": "E14@320",
+      "name": "전환 결과 미확인 · 320",
+      "group": "G",
+      "title": "처리 결과를\n확인하지 못했어요",
+      "subtitle": "연결이 끊겨 응답을 받지 못했어요.",
+      "body": [
+        {
+          "type": "notice",
+          "title": "다시 전환하지 말고 확인해요",
+          "text": "변경이 완료되었을 수 있어요. 중복 요청 없이 내 공간을 먼저 확인해 주세요.",
+          "tone": "warning"
+        }
+      ],
+      "actions": [
+        {
+          "label": "내 공간 확인",
+          "target": "B06",
+          "kind": "primary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-26"
+      ],
+      "gaps": [
+        "G09"
+      ],
+      "backTarget": null,
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 844,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 272,
+          "h": 82,
+          "text": "처리 결과를\n확인하지 못했어요",
+          "size": 26,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 198,
+          "w": 272,
+          "h": 22,
+          "text": "연결이 끊겨 응답을 받지 못했어요.",
+          "size": 14,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 236,
+          "w": 272,
+          "h": 130,
+          "color": "#FFF6E7",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 252,
+          "w": 240,
+          "h": 24,
+          "text": "다시 전환하지 말고 확인해요",
+          "size": 15,
+          "color": "#80530A",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 284,
+          "w": 240,
+          "h": 66,
+          "text": "변경이 완료되었을 수 있어요. 중복\n요청 없이 내 공간을 먼저 확인해\n주세요.",
+          "size": 14,
+          "color": "#80530A",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 398,
+          "w": 272,
+          "h": 53,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 내 공간 확인"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 412,
+          "w": 248,
+          "h": 25,
+          "text": "내 공간 확인",
+          "size": 16,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 내 공간 확인"
+        }
+      ],
+      "links": [],
+      "contentBottom": 463,
+      "width": 320,
+      "height": 844,
+      "sourceScreen": "E14"
+    },
+    {
+      "id": "A04@200%",
+      "name": "공간 이름과 내 이름 · 200%",
+      "group": "G",
+      "title": "내 살림 공간의\n이름을 지어주세요",
+      "subtitle": "선택한 유형 · 1인가구",
+      "body": [
+        {
+          "type": "field",
+          "label": "공간 이름",
+          "value": "나의 살림",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "field",
+          "label": "이 공간에서 쓸 내 이름",
+          "value": "준",
+          "help": "멤버들에게 이 이름으로 보여요.",
+          "error": false
+        },
+        {
+          "type": "notice",
+          "title": "혼자 관리하는 공간이에요",
+          "text": "누군가를 초대하려면 다인가구로 변경해 주세요.",
+          "tone": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "label": "내 살림 시작하기",
+          "target": "B02",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "유형 다시 고르기",
+          "target": "A03",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes-v2.html",
+        "docs/09-household-v2-requirements.md"
+      ],
+      "issues": [
+        "ROJ-17"
+      ],
+      "gaps": [
+        "G01"
+      ],
+      "backTarget": "A03",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1388,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 324,
+          "text": "내 살림\n공간의\n이름을\n지어주세요",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 440,
+          "w": 342,
+          "h": 44,
+          "text": "선택한 유형 · 1인가구",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 500,
+          "w": 342,
+          "h": 41,
+          "text": "공간 이름",
+          "size": 26,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 557,
+          "w": 342,
+          "h": 78,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 571,
+          "w": 312,
+          "h": 50,
+          "text": "나의 살림",
+          "size": 32,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 647,
+          "w": 342,
+          "h": 41,
+          "text": "이 공간에서 쓸 내 이름",
+          "size": 26,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 704,
+          "w": 342,
+          "h": 78,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 718,
+          "w": 312,
+          "h": 50,
+          "text": "준",
+          "size": 32,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 794,
+          "w": 342,
+          "h": 76,
+          "text": "멤버들에게 이 이름으로\n보여요.",
+          "size": 24,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 886,
+          "w": 342,
+          "h": 266,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 902,
+          "w": 310,
+          "h": 94,
+          "text": "혼자 관리하는\n공간이에요",
+          "size": 30,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 1004,
+          "w": 310,
+          "h": 132,
+          "text": "누군가를 초대하려면\n다인가구로 변경해\n주세요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1184,
+          "w": 342,
+          "h": 78,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 내 살림 시작하기"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1198,
+          "w": 318,
+          "h": 50,
+          "text": "내 살림 시작하기",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 내 살림 시작하기"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1274,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 유형 다시 고르기"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1288,
+          "w": 318,
+          "h": 50,
+          "text": "유형 다시 고르기",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 유형 다시 고르기"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1364,
+      "width": 390,
+      "height": 1388,
+      "sourceScreen": "A04"
+    },
+    {
+      "id": "B01@200%",
+      "name": "부족 목록 · 200%",
+      "group": "G",
+      "title": "우리집",
+      "subtitle": "다인가구 · 멤버 4명",
+      "body": [
+        {
+          "type": "summary",
+          "title": "부족한 물품 2개",
+          "text": "전체 물품 5개"
+        },
+        {
+          "type": "tabs",
+          "labels": [
+            "부족 2",
+            "전체 5"
+          ]
+        },
+        {
+          "type": "stockrow",
+          "name": "치약",
+          "quantity": 1,
+          "unit": "개",
+          "threshold": 2
+        },
+        {
+          "type": "stockrow",
+          "name": "주방세제",
+          "quantity": 0,
+          "unit": "개",
+          "threshold": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "현재 재고와 변경할 수량은 달라요."
+        }
+      ],
+      "actions": [
+        {
+          "label": "물품 추가",
+          "target": "C01",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "공간 선택",
+          "target": "B06",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-37",
+        "ROJ-31"
+      ],
+      "gaps": [
+        "G02"
+      ],
+      "backTarget": null,
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1442,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 81,
+          "text": "우리집",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 197,
+          "w": 342,
+          "h": 44,
+          "text": "다인가구 · 멤버 4명",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 257,
+          "w": 342,
+          "h": 131,
+          "color": "#E8F3FF",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 273,
+          "w": 310,
+          "h": 47,
+          "text": "부족한 물품 2개",
+          "size": 30,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 328,
+          "w": 310,
+          "h": 44,
+          "text": "전체 물품 5개",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 404,
+          "w": 342,
+          "h": 44,
+          "text": "부족 2",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 464,
+          "w": 342,
+          "h": 44,
+          "text": "전체 5",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 524,
+          "w": 342,
+          "h": 53,
+          "text": "치약",
+          "size": 34,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 593,
+          "w": 342,
+          "h": 88,
+          "text": "현재 재고 1개 · 부족 기준\n2개",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 697,
+          "w": 342,
+          "h": 88,
+          "text": "변경량 1 · − 사용 / +\n추가",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 801,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 821,
+          "w": 342,
+          "h": 53,
+          "text": "주방세제",
+          "size": 34,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 890,
+          "w": 342,
+          "h": 88,
+          "text": "현재 재고 0개 · 부족 기준\n1개",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 994,
+          "w": 342,
+          "h": 88,
+          "text": "변경량 1 · − 사용 / +\n추가",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1098,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 1118,
+          "w": 342,
+          "h": 88,
+          "text": "현재 재고와 변경할\n수량은 달라요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1238,
+          "w": 342,
+          "h": 78,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 물품 추가"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1252,
+          "w": 318,
+          "h": 50,
+          "text": "물품 추가",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 물품 추가"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1328,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 공간 선택"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1342,
+          "w": 318,
+          "h": 50,
+          "text": "공간 선택",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 공간 선택"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1418,
+      "width": 390,
+      "height": 1442,
+      "sourceScreen": "B01"
+    },
+    {
+      "id": "C01@200%",
+      "name": "물품 등록 · 200%",
+      "group": "G",
+      "title": "물품 추가",
+      "subtitle": "현재 공간 · 우리집",
+      "body": [
+        {
+          "type": "field",
+          "label": "이름",
+          "value": "치약",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "chips",
+          "labels": [
+            "욕실",
+            "청소",
+            "세탁",
+            "주방",
+            "기타"
+          ]
+        },
+        {
+          "type": "field",
+          "label": "단위",
+          "value": "개",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "row",
+          "title": "지금 수량",
+          "text": "2개",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "부족 기준",
+          "text": "1개",
+          "icon": "none"
+        },
+        {
+          "type": "paragraph",
+          "text": "부족 기준 이하가 되면 부족으로 표시돼요."
+        }
+      ],
+      "actions": [
+        {
+          "label": "저장",
+          "target": "C02",
+          "kind": "primary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-36"
+      ],
+      "gaps": [
+        "G14"
+      ],
+      "backTarget": "B01",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1371,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 81,
+          "text": "물품 추가",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 197,
+          "w": 342,
+          "h": 44,
+          "text": "현재 공간 · 우리집",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 257,
+          "w": 342,
+          "h": 41,
+          "text": "이름",
+          "size": 26,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 314,
+          "w": 342,
+          "h": 78,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 328,
+          "w": 312,
+          "h": 50,
+          "text": "치약",
+          "size": 32,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 404,
+          "w": 342,
+          "h": 44,
+          "text": "욕실",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 464,
+          "w": 342,
+          "h": 44,
+          "text": "청소",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 524,
+          "w": 342,
+          "h": 44,
+          "text": "세탁",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 584,
+          "w": 342,
+          "h": 44,
+          "text": "주방",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 644,
+          "w": 342,
+          "h": 44,
+          "text": "기타",
+          "size": 28,
+          "color": "#1B64DA",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 704,
+          "w": 342,
+          "h": 41,
+          "text": "단위",
+          "size": 26,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 761,
+          "w": 342,
+          "h": 78,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 775,
+          "w": 312,
+          "h": 50,
+          "text": "개",
+          "size": 32,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 851,
+          "w": 342,
+          "h": 47,
+          "text": "지금 수량",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 914,
+          "w": 342,
+          "h": 44,
+          "text": "2개",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 974,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 994,
+          "w": 342,
+          "h": 47,
+          "text": "부족 기준",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 1057,
+          "w": 342,
+          "h": 44,
+          "text": "1개",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1117,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 1137,
+          "w": 342,
+          "h": 88,
+          "text": "부족 기준 이하가 되면\n부족으로 표시돼요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1257,
+          "w": 342,
+          "h": 78,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 저장"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1271,
+          "w": 318,
+          "h": 50,
+          "text": "저장",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 저장"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1347,
+      "width": 390,
+      "height": 1371,
+      "sourceScreen": "C01"
+    },
+    {
+      "id": "C02@200%",
+      "name": "물품 상세 · 200%",
+      "group": "G",
+      "title": "치약",
+      "subtitle": "욕실",
+      "body": [
+        {
+          "type": "quantity",
+          "value": 2,
+          "unit": "개",
+          "low": false
+        },
+        {
+          "type": "delta",
+          "value": 1,
+          "current": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "가운데 숫자는 변경할 수량이에요.\n− 사용 · + 추가 · 숫자를 눌러 변경"
+        },
+        {
+          "type": "row",
+          "title": "부족 기준",
+          "text": "1개",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "변경 이력",
+          "text": "엄마 · 3 → 2 · 오늘 14:02",
+          "icon": "none"
+        }
+      ],
+      "actions": [
+        {
+          "label": "다 썼어요",
+          "target": "C10",
+          "kind": "secondary",
+          "disabled": false
+        },
+        {
+          "label": "물품 수정",
+          "target": "C03",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-37"
+      ],
+      "gaps": [
+        "G02"
+      ],
+      "backTarget": "B01",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1332,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 81,
+          "text": "치약",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 197,
+          "w": 342,
+          "h": 44,
+          "text": "욕실",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 257,
+          "w": 342,
+          "h": 44,
+          "text": "지금 남은 수량",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 317,
+          "w": 342,
+          "h": 131,
+          "text": "2개",
+          "size": 84,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 464,
+          "w": 342,
+          "h": 56,
+          "text": "변경량 1",
+          "size": 36,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 536,
+          "w": 342,
+          "h": 38,
+          "text": "− 사용 수량 입력 + 추가",
+          "size": 24,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 590,
+          "w": 342,
+          "h": 176,
+          "text": "가운데 숫자는 변경할\n수량이에요.\n− 사용 · + 추가 · 숫자를\n눌러 변경",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 782,
+          "w": 342,
+          "h": 47,
+          "text": "부족 기준",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 845,
+          "w": 342,
+          "h": 44,
+          "text": "1개",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 905,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 925,
+          "w": 342,
+          "h": 47,
+          "text": "변경 이력",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 988,
+          "w": 342,
+          "h": 88,
+          "text": "엄마 · 3 → 2 · 오늘\n14:02",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1092,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1128,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 다 썼어요"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1142,
+          "w": 318,
+          "h": 50,
+          "text": "다 썼어요",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 다 썼어요"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1218,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 물품 수정"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1232,
+          "w": 318,
+          "h": 50,
+          "text": "물품 수정",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 물품 수정"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1308,
+      "width": 390,
+      "height": 1332,
+      "sourceScreen": "C02"
+    },
+    {
+      "id": "D02@200%",
+      "name": "초대 수락 · 200%",
+      "group": "G",
+      "title": "우리집에\n초대받았어요",
+      "subtitle": "참여하면 물품과 남은 수량을 함께 볼 수 있어요.",
+      "body": [
+        {
+          "type": "field",
+          "label": "이 공간에서 쓸 내 이름",
+          "value": "준",
+          "help": "",
+          "error": false
+        },
+        {
+          "type": "notice",
+          "title": "참여하기를 누르면 함께 관리해요",
+          "text": "링크를 확인하는 동안에는 아직 구성원이 아니에요.",
+          "tone": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "label": "참여하기",
+          "target": "B01",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "나중에",
+          "target": "A01",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-34"
+      ],
+      "gaps": [],
+      "backTarget": "D01",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1075,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 162,
+          "text": "우리집에\n초대받았어요",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 278,
+          "w": 342,
+          "h": 132,
+          "text": "참여하면 물품과 남은\n수량을 함께 볼 수\n있어요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 426,
+          "w": 342,
+          "h": 41,
+          "text": "이 공간에서 쓸 내 이름",
+          "size": 26,
+          "color": "#4E5968",
+          "weight": 500,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 483,
+          "w": 342,
+          "h": 78,
+          "color": "#FFFFFF",
+          "r": 12,
+          "stroke": "#E5E8EB",
+          "name": "입력"
+        },
+        {
+          "type": "text",
+          "x": 39,
+          "y": 497,
+          "w": 312,
+          "h": 50,
+          "text": "준",
+          "size": 32,
+          "color": "#191F28",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 573,
+          "w": 342,
+          "h": 266,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 589,
+          "w": 310,
+          "h": 94,
+          "text": "참여하기를 누르면\n함께 관리해요",
+          "size": 30,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 691,
+          "w": 310,
+          "h": 132,
+          "text": "링크를 확인하는\n동안에는 아직\n구성원이 아니에요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 871,
+          "w": 342,
+          "h": 78,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 참여하기"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 885,
+          "w": 318,
+          "h": 50,
+          "text": "참여하기",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 참여하기"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 961,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 나중에"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 975,
+          "w": 318,
+          "h": 50,
+          "text": "나중에",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 나중에"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1051,
+      "width": 390,
+      "height": 1075,
+      "sourceScreen": "D02"
+    },
+    {
+      "id": "E05@200%",
+      "name": "가구장 분리 최종 확인 · 200%",
+      "group": "G",
+      "title": "우리집을 나와\n1인가구를 시작할까요?",
+      "subtitle": "아직 변경되지 않았어요.",
+      "body": [
+        {
+          "type": "row",
+          "title": "새 가구장",
+          "text": "민지",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "내 소속",
+          "text": "빈 새 1인가구",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "기존 물품·기록",
+          "text": "우리집에 유지",
+          "icon": "none"
+        },
+        {
+          "type": "notice",
+          "title": "기존 가구는 그대로예요",
+          "text": "남은 구성원의 물품·기록·초대 코드는 유지돼요. 다른 공간의 소속도 바뀌지 않아요.",
+          "tone": "info"
+        }
+      ],
+      "actions": [
+        {
+          "label": "양도하고 1인가구 시작",
+          "target": "E11",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "취소",
+          "target": "E01",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes-v2.html",
+        "docs/09-household-v2-requirements.md"
+      ],
+      "issues": [
+        "ROJ-19"
+      ],
+      "gaps": [
+        "G05"
+      ],
+      "backTarget": "E04",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1525,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 324,
+          "text": "우리집을\n나와\n1인가구를\n시작할까요?",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 440,
+          "w": 342,
+          "h": 44,
+          "text": "아직 변경되지 않았어요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 500,
+          "w": 342,
+          "h": 47,
+          "text": "새 가구장",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 563,
+          "w": 342,
+          "h": 44,
+          "text": "민지",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 623,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 643,
+          "w": 342,
+          "h": 47,
+          "text": "내 소속",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 706,
+          "w": 342,
+          "h": 44,
+          "text": "빈 새 1인가구",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 766,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 786,
+          "w": 342,
+          "h": 47,
+          "text": "기존 물품·기록",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 849,
+          "w": 342,
+          "h": 44,
+          "text": "우리집에 유지",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 909,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 929,
+          "w": 342,
+          "h": 310,
+          "color": "#E8F3FF",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 945,
+          "w": 310,
+          "h": 94,
+          "text": "기존 가구는\n그대로예요",
+          "size": 30,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 1047,
+          "w": 310,
+          "h": 176,
+          "text": "남은 구성원의\n물품·기록·초대 코드는\n유지돼요. 다른 공간의\n소속도 바뀌지 않아요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1271,
+          "w": 342,
+          "h": 128,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 양도하고 1인가구 시작"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1285,
+          "w": 318,
+          "h": 100,
+          "text": "양도하고 1인가구\n시작",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 양도하고 1인가구 시작"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1411,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 취소"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1425,
+          "w": 318,
+          "h": 50,
+          "text": "취소",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 취소"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1501,
+      "width": 390,
+      "height": 1525,
+      "sourceScreen": "E05"
+    },
+    {
+      "id": "E06@200%",
+      "name": "구성원 분리 최종 확인 · 200%",
+      "group": "G",
+      "title": "우리집에서 나와\n혼자 관리할까요?",
+      "subtitle": "현재 공간 · 우리집 · 구성원",
+      "body": [
+        {
+          "type": "row",
+          "title": "내 소속",
+          "text": "빈 새 1인가구",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "우리집 가구장",
+          "text": "변경 없음",
+          "icon": "none"
+        },
+        {
+          "type": "row",
+          "title": "기존 물품·기록",
+          "text": "우리집에 유지",
+          "icon": "none"
+        },
+        {
+          "type": "notice",
+          "title": "기존 가구는 그대로예요",
+          "text": "남은 구성원의 물품·기록·초대 코드는 유지돼요. 다른 공간의 소속도 바뀌지 않아요.",
+          "tone": "info"
+        }
+      ],
+      "actions": [
+        {
+          "label": "나와서 1인가구 시작",
+          "target": "E18",
+          "kind": "primary",
+          "disabled": false
+        },
+        {
+          "label": "취소",
+          "target": "D12",
+          "kind": "secondary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes-v2.html",
+        "docs/09-household-v2-requirements.md"
+      ],
+      "issues": [
+        "ROJ-19"
+      ],
+      "gaps": [
+        "G06"
+      ],
+      "backTarget": "E08",
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1519,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 324,
+          "text": "우리집에서\n나와\n혼자\n관리할까요?",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 440,
+          "w": 342,
+          "h": 88,
+          "text": "현재 공간 · 우리집 ·\n구성원",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 544,
+          "w": 342,
+          "h": 47,
+          "text": "내 소속",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 607,
+          "w": 342,
+          "h": 44,
+          "text": "빈 새 1인가구",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 667,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 687,
+          "w": 342,
+          "h": 47,
+          "text": "우리집 가구장",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 750,
+          "w": 342,
+          "h": 44,
+          "text": "변경 없음",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 810,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 830,
+          "w": 342,
+          "h": 47,
+          "text": "기존 물품·기록",
+          "size": 30,
+          "color": "#191F28",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 893,
+          "w": 342,
+          "h": 44,
+          "text": "우리집에 유지",
+          "size": 28,
+          "color": "#6B7684",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 953,
+          "w": 342,
+          "h": 1,
+          "color": "#E5E8EB",
+          "r": 0,
+          "stroke": null,
+          "name": "면"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 973,
+          "w": 342,
+          "h": 310,
+          "color": "#E8F3FF",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 989,
+          "w": 310,
+          "h": 94,
+          "text": "기존 가구는\n그대로예요",
+          "size": 30,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 1091,
+          "w": 310,
+          "h": 176,
+          "text": "남은 구성원의\n물품·기록·초대 코드는\n유지돼요. 다른 공간의\n소속도 바뀌지 않아요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1315,
+          "w": 342,
+          "h": 78,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 나와서 1인가구 시작"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1329,
+          "w": 318,
+          "h": 50,
+          "text": "나와서 1인가구 시작",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 나와서 1인가구 시작"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 1405,
+          "w": 342,
+          "h": 78,
+          "color": "#F2F4F6",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 취소"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 1419,
+          "w": 318,
+          "h": 50,
+          "text": "취소",
+          "size": 32,
+          "color": "#4E5968",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 취소"
+        }
+      ],
+      "links": [],
+      "contentBottom": 1495,
+      "width": 390,
+      "height": 1519,
+      "sourceScreen": "E06"
+    },
+    {
+      "id": "E14@200%",
+      "name": "전환 결과 미확인 · 200%",
+      "group": "G",
+      "title": "처리 결과를\n확인하지 못했어요",
+      "subtitle": "연결이 끊겨 응답을 받지 못했어요.",
+      "body": [
+        {
+          "type": "notice",
+          "title": "다시 전환하지 말고 확인해요",
+          "text": "변경이 완료되었을 수 있어요. 중복 요청 없이 내 공간을 먼저 확인해 주세요.",
+          "tone": "warning"
+        }
+      ],
+      "actions": [
+        {
+          "label": "내 공간 확인",
+          "target": "B06",
+          "kind": "primary",
+          "disabled": false
+        }
+      ],
+      "status": "접근성 설계 보완",
+      "basis": [
+        "miniapp/design/wireframes.html"
+      ],
+      "issues": [
+        "ROJ-26"
+      ],
+      "gaps": [
+        "G09"
+      ],
+      "backTarget": null,
+      "nodes": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 919,
+          "color": "#FFFFFF",
+          "r": 24,
+          "stroke": null,
+          "name": "모바일 화면"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 100,
+          "w": 342,
+          "h": 243,
+          "text": "처리 결과를\n확인하지\n못했어요",
+          "size": 52,
+          "color": "#191F28",
+          "weight": 700,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 24,
+          "y": 359,
+          "w": 342,
+          "h": 88,
+          "text": "연결이 끊겨 응답을 받지\n못했어요.",
+          "size": 28,
+          "color": "#4E5968",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 463,
+          "w": 342,
+          "h": 310,
+          "color": "#FFF6E7",
+          "r": 14,
+          "stroke": null,
+          "name": "안내/선택"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 479,
+          "w": 310,
+          "h": 94,
+          "text": "다시 전환하지 말고\n확인해요",
+          "size": 30,
+          "color": "#80530A",
+          "weight": 600,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "text",
+          "x": 40,
+          "y": 581,
+          "w": 310,
+          "h": 176,
+          "text": "변경이 완료되었을 수\n있어요. 중복 요청 없이\n내 공간을 먼저 확인해\n주세요.",
+          "size": 28,
+          "color": "#80530A",
+          "weight": 400,
+          "align": "left",
+          "name": "문구"
+        },
+        {
+          "type": "rect",
+          "x": 24,
+          "y": 805,
+          "w": 342,
+          "h": 78,
+          "color": "#1B64DA",
+          "r": 14,
+          "stroke": null,
+          "name": "행동 · 내 공간 확인"
+        },
+        {
+          "type": "text",
+          "x": 36,
+          "y": 819,
+          "w": 318,
+          "h": 50,
+          "text": "내 공간 확인",
+          "size": 32,
+          "color": "#FFFFFF",
+          "weight": 600,
+          "align": "left",
+          "name": "버튼 · 내 공간 확인"
+        }
+      ],
+      "links": [],
+      "contentBottom": 895,
+      "width": 390,
+      "height": 919,
+      "sourceScreen": "E14"
+    }
+  ]
+}
