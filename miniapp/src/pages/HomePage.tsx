@@ -30,7 +30,7 @@ export function HomePage() {
                       <ListRow
                         key={entry.id}
                         onClick={() => { select(entry.id); sheet.close(); }}
-                        contents={<ListRow.Texts type="1RowTypeA" top={entry.name} />}
+                        contents={<ListRow.Texts type="2RowTypeA" top={entry.name} bottom={`${entry.householdType === "SINGLE" ? "1인가구" : "다인가구"} · ${entry.myRole === "OWNER" ? "가구장" : "구성원"}`} />}
                         right={entry.id === household?.id ? <span style={{ color: "#3182f6" }}><AppIcon name="check" /></span> : undefined}
                       />
                     ))}
@@ -52,7 +52,6 @@ export function HomePage() {
 
   const all = items.data ?? [];
   const low = all.filter((item) => item.lowStock);
-  const rest = all.filter((item) => !item.lowStock);
 
   const row = (item: Item) => (
     <ListRow
@@ -110,6 +109,7 @@ export function HomePage() {
             {household?.name ?? "우리집"}<AppIcon name="chevronDown" size={16} />
           </button>
         }
+        subtitleBottom={<span className="muted">{household.householdType === "SINGLE" ? "1인가구" : "다인가구"}{detail ? ` · 멤버 ${detail.members.length}명` : ""}</span>}
         right={
           <span className="top-right row">
             <button type="button" className="member-btn" aria-label="내 설정" disabled={!household} onClick={() => household && navigate(`/settings/${household.id}`)}>
@@ -123,7 +123,7 @@ export function HomePage() {
         }
       />
       <div className="hero-card">
-        <b>지금 사야 할 것 {low.length}개</b>
+        <b>부족한 물품 {low.length}개</b>
         <span>전체 물품 {all.length}개</span>
       </div>
       <Tab onChange={setTab}>
@@ -143,8 +143,7 @@ export function HomePage() {
         <>
           {low.map(row)}
           {low.length === 0 && !items.isPending && <p className="note" style={{ textAlign: "center" }}>부족한 물품이 없어요.</p>}
-          {rest.length > 0 && <div className="section-label">여유 있어요</div>}
-          {rest.map(row)}
+          {low.length === 0 && <div className="pad"><p className="muted">전체 목록에서 남은 수량을 확인해 주세요.</p><Button display="block" variant="weak" onClick={() => setTab(1)}>전체 물품 보기</Button></div>}
         </>
       ) : (
         <>

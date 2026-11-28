@@ -61,7 +61,10 @@ export function InviteAcceptPage({ token }: { readonly token: string }) {
         figure={ClockFigure}
         title={preview.isError && isApiError(preview.error) && preview.error.status === 404 ? "초대 링크를 찾을 수 없어요" : preview.data?.reason === "HOUSEHOLD_TYPE_CHANGED" ? "가구 설정이 바뀌어 초대가 만료됐어요" : "초대 링크가 더 이상 쓸 수 없어요"}
         description="초대한 사람에게 새 링크를 받아 주세요."
-        button={<BottomCTA.Single fixed onClick={() => navigate("/", { replace: true })}>홈으로</BottomCTA.Single>}
+        button={<div className="stack">
+          {preview.isError && isApiError(preview.error) && preview.error.status === 404 && <button type="button" className="text-link" onClick={() => navigate("/join", { replace: true })}>링크 다시 입력</button>}
+          <BottomCTA.Single fixed onClick={() => navigate("/", { replace: true })}>내 공간으로</BottomCTA.Single>
+        </div>}
       />
     );
 

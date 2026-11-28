@@ -30,7 +30,7 @@ async function fixture(request: APIRequestContext, memberCount = 3) {
     const member = await actor(request);members.push(member);
     await call(request, member, `/invitations/${invite.token}/accept`, "POST", { nickname: i === 0 ? "민지" : `구성원${i}` });
   }
-  const item = await call(request, owner, `/households/${source.id}/items`, "POST", { name: "치약", category: "TOILETRIES", unit: "개", quantity: 2, lowStockThreshold: 1 });
+  const item = await call(request, owner, `/households/${source.id}/items`, "POST", { name: "치약", category: "TOILETRIES", unit: "개", quantity: 2, lowStockThreshold: 2 });
   return { owner, source, other, invite, members, item };
 }
 async function ownerReview(page: Page, sourceId: string) {
@@ -304,4 +304,59 @@ test("responsive evidence: main screens at 320px and 390px stay within viewport"
       await page.screenshot({ path: testInfo.outputPath(`${name}-${width}.png`), fullPage: true });
     }
   }
+});
+
+
+test("A06: lost creation response survives reload and never offers a duplicate POST", async ({ page, request }) => {
+  const who = await actor(request); await signIn(page, who);
+  let creates = 0;
+  await page.route('**/api/v1/households', async route => {
+    if (route.request().method() !== 'POST') return route.continue();
+    creates++; const response = await route.fetch(); expect(response.status()).toBe(201);
+    await route.abort('failed');
+  });
+  await page.goto('/create');
+  await page.getByRole('button', { name: /1인가구 나만의/ }).click();
+  await page.getByRole('button', { name: '다음', exact: true }).click();
+  await page.getByLabel('공간 이름', { exact: true }).fill('생성 확인 공간');
+  await page.getByLabel('이 공간에서 쓸 내 이름', { exact: true }).fill('나');
+  await page.getByRole('button', { name: '내 살림 시작하기' }).click();
+  await expect(page.getByRole('button', { name: '내 공간 다시 확인' })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: '내 공간 다시 확인' }).click();
+  await page.getByRole('button', { name: '생성 확인 공간 열기' }).click();
+  await expect(page).toHaveURL(/\/items$/);
+  expect(creates).toBe(1);
+  expect((await call(request, who, '/me')).households).toHaveLength(1);
+});
+
+test("B03/B08: low-stock empty state links to the full list without mixing tabs", async ({ page, request }) => {
+  const f = await fixture(request); await signIn(page, f.owner, f.source.id);
+  await call(request, f.owner, `/households/${f.source.id}/items/${f.item.id}/stock-changes`, 'POST', { expectedVersion: f.item.version, newQuantity: 10 });
+  await page.goto('/items');
+  await expect(page.getByText('부족한 물품이 없어요.', { exact: true })).toBeVisible();
+  await expect(page.getByText('치약', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: '전체 물품 보기' }).click();
+  await expect(page.getByText('치약', { exact: true })).toBeVisible();
+});
+
+test("D19: nonexistent invitation can be corrected without restarting the app", async ({ page, request }) => {
+  const who = await actor(request); await signIn(page, who);
+  await page.goto('/invite?token=unknown-release-test-token');
+  await expect(page.getByText('초대 링크를 찾을 수 없어요', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '링크 다시 입력' }).click();
+  await expect(page.getByLabel('초대 링크')).toBeVisible();
+});
+
+test("C09: quantity entry honors the server integer range without silent truncation", async ({ page, request }) => {
+  const f = await fixture(request); await signIn(page, f.owner, f.source.id);
+  await page.goto(`/items/${f.item.id}`);
+  await page.getByRole('button', { name: '변경량 1개, 직접 입력' }).click();
+  await page.getByLabel('추가하거나 사용할 수량').fill('2147483648');
+  await expect(page.getByRole('button', { name: '확인', exact: true })).toBeDisabled();
+  await page.getByLabel('추가하거나 사용할 수량').fill('10000');
+  await page.getByRole('button', { name: '확인', exact: true }).click();
+  await expect(page.getByRole('button', { name: '10000개 사용' })).toBeDisabled();
+  await page.getByRole('button', { name: '10000개 추가' }).click();
+  await expect(page.getByText('2 → 10002', { exact: true })).toBeVisible();
 });

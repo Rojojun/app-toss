@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, TextField } from "@toss/tds-mobile";
-import { createHousehold } from "../api/endpoints";
+import { createHousehold, getMe } from "../api/endpoints";
 import { isApiError } from "../api/client";
-import type { HouseholdType } from "../api/types";
+import type { HouseholdType, Me } from "../api/types";
 import { selectHousehold } from "../hooks";
 import { AppIcon } from "../components/AppIcon";
 import { useSession } from "../session";
@@ -28,6 +28,13 @@ export function CreateHouseholdPage() {
   const queryClient = useQueryClient();
   const session = useSession();
   const draftKey = `salim.createHousehold.${session.status === "ready" ? session.userId : ""}`;
+  const pendingKey = `${draftKey}.pending`;
+  const [unconfirmed, setUnconfirmed] = useState(() => {
+    try { return localStorage.getItem(pendingKey) !== null; } catch { return false; }
+  });
+  const [spaces, setSpaces] = useState<Me | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [checkFailed, setCheckFailed] = useState(false);
   const [draft, setDraft] = useState(() => readDraft(draftKey));
   const [step, setStep] = useState<"type" | "details">(() => draft.householdType ? "details" : "type");
   const submitting = useRef(false);
@@ -39,17 +46,45 @@ export function CreateHouseholdPage() {
   const create = useMutation({
     mutationFn: () => {
       if (!draft.householdType) throw new Error("가구 유형을 선택해 주세요.");
+      if (unconfirmed) throw new Error("이전 생성 결과를 먼저 확인해 주세요.");
+      localStorage.setItem(pendingKey, "pending");
+      setUnconfirmed(true);
       return createHousehold({ name: draft.name.trim(), nickname: draft.nickname.trim(), householdType: draft.householdType });
     },
     onSuccess: async (household) => {
-      try { localStorage.removeItem(draftKey); } catch { /* 저장소 미지원 */ }
+      try { localStorage.removeItem(draftKey); localStorage.removeItem(pendingKey); } catch { /* 저장소 미지원 */ }
       queryClient.setQueryData(["household", household.id], household);
       selectHousehold(household.id);
       await queryClient.invalidateQueries({ queryKey: ["me"] });
       navigate("/items", { replace: true });
     },
+    onError: error => {
+      if (isApiError(error) && error.status >= 400 && error.status < 500) {
+        try { localStorage.removeItem(pendingKey); } catch { /* 기존 요청을 유지해 중복 생성을 막는다. */ }
+        setUnconfirmed(false);
+      }
+    },
     onSettled: () => { submitting.current = false; },
   });
+
+  if (unconfirmed && !create.isPending) return <div className="settings-page">
+    <main className="settings-content">
+      <h1 className="settings-title">공간이 만들어졌는지<br />먼저 확인해 주세요</h1>
+      <p role="alert">연결이 끊겨 생성 결과를 확인하지 못했어요. 중복 생성을 막기 위해 새로 만들지 않고 내 공간을 확인해요.</p>
+      {checkFailed && <p role="alert">내 공간을 불러오지 못했어요. 다시 확인해 주세요.</p>}
+      {spaces?.households.length === 0 && <p>아직 확인되는 공간이 없어요. 요청이 처리 중일 수 있으니 잠시 후 다시 확인해 주세요.</p>}
+      {spaces?.households.map(space => <Button key={space.id} display="block" variant="weak" onClick={() => {
+        queryClient.setQueryData(["me"], spaces); selectHousehold(space.id);
+        try { localStorage.removeItem(pendingKey); } catch { /* 재조회 안내를 유지 */ }
+        navigate("/items", { replace: true });
+      }}>{space.name} 열기</Button>)}
+    </main>
+    <footer className="settings-actions"><Button display="block" disabled={checking} loading={checking} onClick={async () => {
+      setChecking(true); setCheckFailed(false);
+      try { setSpaces(await getMe()); } catch { setCheckFailed(true); }
+      finally { setChecking(false); }
+    }}>내 공간 다시 확인</Button></footer>
+  </div>;
 
   if (step === "type") return (
     <div className="settings-page">

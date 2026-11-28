@@ -17,7 +17,7 @@ export const useShop = () => {
     async (itemName: string) => {
       const copied = await copyText(itemName);
       await openAlert({
-        title: `'${itemName}' 사러 가볼까요?`,
+        title: copied ? `'${itemName}' 사러 가볼까요?` : '물품 이름을 복사하지 못했어요',
         description: copied
           ? `이름을 복사했어요. 토스 앱 아래의 '쇼핑' 탭에서 붙여넣어 검색해 보세요.`
           : `토스 앱 아래의 '쇼핑' 탭에서 '${itemName}'을 검색해 보세요.`,

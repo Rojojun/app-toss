@@ -29,7 +29,7 @@ function NicknameSheet({ initial, onSave }: { readonly initial: string; readonly
   const [value, setValue] = useState(initial);
   return (
     <div className="stack" style={{ paddingBottom: 24 }}>
-      <TextField variant="box" label="내 이름" labelOption="sustain" value={value} maxLength={20} onChange={(e) => setValue(e.target.value)} />
+      <TextField variant="box" label="내 이름" aria-label="내 이름" labelOption="sustain" value={value} maxLength={20} onChange={(e) => setValue(e.target.value)} />
       <div className="pad">
         <Button display="block" disabled={!value.trim()} onClick={() => onSave(value.trim())}>저장</Button>
       </div>
@@ -60,7 +60,7 @@ function TransferSheet({ members, onPick }: { readonly members: ReadonlyArray<Me
   return (
     <div style={{ paddingBottom: 16 }}>
       <h3 className="sheet-title">누구에게 넘길까요?</h3>
-      <p className="muted pad" style={{ margin: "6px 0 8px" }}>넘기면 나는 일반 멤버가 돼요.</p>
+      <p className="muted pad" style={{ margin: "6px 0 8px" }}>넘기면 나는 구성원가 돼요.</p>
       {members.map((member, index) => (
         <ListRow
           key={member.userId}
@@ -254,7 +254,7 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
   const others = detail.members.filter((member) => member.userId !== session.userId);
 
   const askTransfer = (member: Member) =>
-    confirm(`${member.nickname}에게 소유권을 넘길까요?`, "넘긴 뒤에는 내가 일반 멤버가 돼요. 초대 링크 만들기와 멤버 관리는 상대만 할 수 있어요.", "넘기기", false, () => transferOwnership(detail.id, member.userId));
+    confirm(`${member.nickname}에게 소유권을 넘길까요?`, "넘긴 뒤에는 내가 구성원가 돼요. 초대 링크 만들기와 멤버 관리는 상대만 할 수 있어요.", "넘기기", false, () => transferOwnership(detail.id, member.userId));
   const askRemove = (member: Member) =>
     confirm(`멤버 ‘${member.nickname}’을 내보낼까요?`, "내보내면 이 공간의 물품을 볼 수 없어요. 다시 들어오려면 새 초대 링크가 필요해요.", "내보내기", true, () => removeMember(detail.id, member.userId));
 
@@ -278,7 +278,7 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
         ]
       : isOwner
         ? [
-            { label: "소유자로 지정", onPick: () => askTransfer(member) },
+            { label: "가구장로 지정", onPick: () => askTransfer(member) },
             { label: "내보내기", danger: true, onPick: () => askRemove(member) },
           ]
         : [];
@@ -330,7 +330,7 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
                 top={
                   <span className="row">
                     {member.nickname}
-                    {member.role === "OWNER" && <Badge size="small" color="blue" variant="weak">소유자</Badge>}
+                    {member.role === "OWNER" && <Badge size="small" color="blue" variant="weak">가구장</Badge>}
                     {mine && <Badge size="small" color="elephant" variant="weak">나</Badge>}
                   </span>
                 }
@@ -353,7 +353,7 @@ export function MembersPage({ openInvite = false }: { readonly openInvite?: bool
       <div className="divider" />
       {isOwner && !alone && (
         <>
-          <p className="note">소유자는 소유권을 다른 멤버에게 넘긴 뒤에 공간을 나갈 수 있어요.</p>
+          <p className="note">가구장는 소유권을 다른 멤버에게 넘긴 뒤에 공간을 나갈 수 있어요.</p>
           <div className="foot-link">
             <TextButton size="medium" color="#f04452" onClick={pickTransfer}>소유권 넘기기…</TextButton>
           </div>

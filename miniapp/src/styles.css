@@ -149,3 +149,5 @@ button, input, textarea, select { font-family: inherit; }
 .item-detail-page .threshold-row span { font-weight: 600; color: inherit; }
 .item-detail-page .threshold-row b { font-weight: 400; color: var(--adaptiveGrey600, #6b7684); }
 .item-detail-actions { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); box-sizing: border-box; width: min(100%, 480px); padding: 12px 24px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--adaptiveGrey200, #e5e8eb); background: var(--adaptiveBackground, #fff); display: grid; gap: 10px; z-index: 2; }
+
+.item-detail-actions button { background: var(--adaptiveGrey100, #f2f4f6); color: var(--adaptiveGrey700, #4e5968); }

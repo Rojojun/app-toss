@@ -43,6 +43,7 @@ export function ItemDetailPage() {
             onNumberChange={(quantity) => stock.mutate({ item, quantity })}
           />
         </div>
+        {item.quantity === 0 && <p className="quantity-help" role="status">지금 남은 수량이 없어요. 수량을 추가하거나 실제 재고를 확인해 주세요.</p>}
         <p className="quantity-help">가운데 숫자는 변경할 수량이에요.<br />− 사용 · + 추가 · 숫자를 눌러 변경</p>
 
       </div>

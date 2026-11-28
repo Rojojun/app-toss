@@ -4,7 +4,7 @@ import { AppIcon } from "./AppIcon";
 import { adjustedStock } from "../lib/stock-adjustment";
 
 const MIN = 0;
-const MAX = 9999;
+const MAX = 2_147_483_647;
 
 const clamp = (value: number): number => Math.min(MAX, Math.max(MIN, value));
 
@@ -12,7 +12,7 @@ function InputSheet({ initial, title, min = 0, onSubmit }: { readonly initial: n
   const [text, setText] = useState(String(initial));
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const digits = text.replace(/\D/g, "");
-  const value = digits === "" || Number(digits) < min ? null : clamp(Number(digits));
+  const value = digits === "" || Number(digits) < min || Number(digits) > MAX ? null : Number(digits);
 
   useEffect(() => {
     const viewport = window.visualViewport;
@@ -38,7 +38,9 @@ function InputSheet({ initial, title, min = 0, onSubmit }: { readonly initial: n
         inputMode="numeric"
         autoFocus
         value={text}
-        maxLength={4}
+        maxLength={10}
+        hasError={digits !== "" && value === null}
+        help={digits !== "" && value === null ? `${min}부터 ${MAX.toLocaleString()}까지 입력해 주세요.` : undefined}
         onFocus={(event) => event.target.select()}
         onClick={(event) => event.currentTarget.select()}
         onMouseUp={(event) => event.preventDefault()}
@@ -104,7 +106,7 @@ export function QuantitySpinner({
   return (
     <div className="quantity-control" data-size={size} onClick={openInput} role="group" aria-label={title}>
       <button type="button" aria-label={delta ? `${amount}${unit} 사용` : "수량 줄이기"} disabled={disabled || decrease === null || (!delta && number <= MIN)} onClick={() => decrease !== null && onNumberChange(decrease)}><AppIcon name="minus" /></button>
-      <button type="button" className="quantity-value" disabled={disabled} aria-label={`${delta ? "변경량" : "수량"} ${displayed}${unit}, 직접 입력`} aria-haspopup="dialog" onClick={showInput}>{displayed}</button>
+      <button type="button" className="quantity-value" style={String(displayed).length > 5 ? { fontSize: 14 } : undefined} disabled={disabled} aria-label={`${delta ? "변경량" : "수량"} ${displayed}${unit}, 직접 입력`} aria-haspopup="dialog" onClick={showInput}>{displayed}</button>
       <button type="button" aria-label={delta ? `${amount}${unit} 추가` : "수량 늘리기"} disabled={disabled || increase === null || (!delta && number >= MAX)} onClick={() => increase !== null && onNumberChange(increase)}><AppIcon name="plus" /></button>
     </div>
   );
