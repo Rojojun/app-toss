@@ -1,0 +1,37 @@
+/* Generated from the authenticated local Penpot Light/Dark token snapshot. */
+:root {
+  --salim-ink: #191F28;
+  --salim-body: #4E5968;
+  --salim-muted: #6B7684;
+  --salim-line: #E5E8EB;
+  --salim-surface: #F2F4F6;
+  --salim-primary: #1B64DA;
+  --salim-on-primary: #FFFFFF;
+  --salim-background: #FFFFFF;
+  --salim-selected: #F2F8FF;
+  --salim-danger: #D12939;
+  --salim-weak: #E8F3FF;
+  --salim-warning: #FFF6E7;
+  --salim-warning-ink: #80530A;
+  --salim-danger-weak: #FFEEEE;
+  --salim-blue: #3182F6;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+  --salim-ink: #F2F4F6;
+  --salim-body: #D1D6DB;
+  --salim-muted: #ADB5BD;
+  --salim-line: #454D57;
+  --salim-surface: #252B33;
+  --salim-primary: #8FBCFF;
+  --salim-on-primary: #101318;
+  --salim-background: #101318;
+  --salim-selected: #19324E;
+  --salim-danger: #FF9AA5;
+  --salim-weak: #183354;
+  --salim-warning: #3B2C18;
+  --salim-warning-ink: #FFD79B;
+  --salim-danger-weak: #401F28;
+  --salim-blue: #79AEFF;
+}
+}

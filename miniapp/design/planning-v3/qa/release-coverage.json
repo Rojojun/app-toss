@@ -11,7 +11,7 @@
         "잠시만 기다려 주세요."
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1013be327",
@@ -25,7 +25,7 @@
         "초대로 참여하기"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a101cc24e6",
@@ -42,7 +42,7 @@
         "초대로 참여하기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1031faee8",
@@ -58,7 +58,7 @@
         "다음"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a103e90b1d",
@@ -78,7 +78,7 @@
         "유형 다시 고르기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a104fa30bf",
@@ -97,7 +97,7 @@
         "내 살림 시작하기"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a106138004",
@@ -111,7 +111,7 @@
         "내 공간 다시 확인"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a106a1ef6a",
@@ -125,7 +125,7 @@
         "다시 시도"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a107314f9d",
@@ -145,7 +145,7 @@
         "유형 다시 고르기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a11964e725",
@@ -173,7 +173,7 @@
         "공간 선택"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a11c0387d3",
@@ -188,7 +188,7 @@
         "내 설정"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a11d48264c",
@@ -206,7 +206,7 @@
         "전체 물품 보기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a11ec51f47",
@@ -221,7 +221,7 @@
         "다른 공간 선택"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a11f97736e",
@@ -235,7 +235,7 @@
         "다시 확인"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1208c17e5",
@@ -254,7 +254,7 @@
         "새 공간 만들기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a122c4c308",
@@ -268,7 +268,7 @@
         "내 공간 확인"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1240f5de5",
@@ -291,7 +291,7 @@
         "멤버 보기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a143271a38",
@@ -317,7 +317,7 @@
         "저장"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a145559bbf",
@@ -338,7 +338,7 @@
         "물품 수정"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a146f6d198",
@@ -364,7 +364,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a149115d87",
@@ -381,7 +381,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a14a683d1c",
@@ -397,7 +397,7 @@
         "최신 수량 확인"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a14ba8e487",
@@ -412,7 +412,7 @@
         "목록으로"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a14cf652ca",
@@ -429,7 +429,7 @@
         "목록으로"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a14ee4d7a6",
@@ -448,7 +448,7 @@
         "변경량 수정"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1518d22af",
@@ -467,7 +467,7 @@
         "저장"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a154340c21",
@@ -486,7 +486,7 @@
         "물품 수정"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1572370b7",
@@ -501,7 +501,7 @@
         "확인"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16426992c",
@@ -516,7 +516,7 @@
         "초대 확인하기"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16514c6f3",
@@ -533,7 +533,7 @@
         "나중에"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16644730a",
@@ -556,7 +556,7 @@
         "링크 만들기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a168ca9acb",
@@ -573,7 +573,7 @@
         "이 링크 취소하기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16a341f48",
@@ -588,7 +588,7 @@
         "링크 복사"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16b944217",
@@ -603,7 +603,7 @@
         "발급 결과로"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16d352a5b",
@@ -616,7 +616,7 @@
         "내 공간으로"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16e2e8aa7",
@@ -629,7 +629,7 @@
         "내 공간으로"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a16f4878ad",
@@ -643,7 +643,7 @@
         "다시 확인"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a170669fe4",
@@ -657,7 +657,7 @@
         "우리집 열기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a171b402f9",
@@ -680,7 +680,7 @@
         "가구장 넘기기"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a174f553af",
@@ -702,7 +702,7 @@
         "공간 나가기"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1785979e5",
@@ -721,7 +721,7 @@
         "공간 해산"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a17b00a35f",
@@ -736,7 +736,7 @@
         "취소"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a17cf90cb4",
@@ -751,7 +751,7 @@
         "취소"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a17f964e52",
@@ -766,7 +766,7 @@
         "취소"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a181cb8136",
@@ -783,7 +783,7 @@
         "취소"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1844b3a6c",
@@ -798,7 +798,7 @@
         "취소"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1869c46d3",
@@ -812,7 +812,7 @@
         "내 공간으로"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1896e8de5",
@@ -832,7 +832,7 @@
         "닫기"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a18effbeb3",
@@ -847,7 +847,7 @@
         "내 설정"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a192a1caca",
@@ -862,7 +862,7 @@
         "새 링크 만들기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1ae4d62e4",
@@ -883,7 +883,7 @@
         "공간 이름 변경"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1b13b7ea7",
@@ -900,7 +900,7 @@
         "1인가구 선택"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1b437d17a",
@@ -918,7 +918,7 @@
         "다음"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1b763db42",
@@ -937,7 +937,7 @@
         "선택한 구성원에게 양도하기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1bb75e733",
@@ -958,7 +958,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1bfef56fc",
@@ -979,7 +979,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1c4b65151",
@@ -998,7 +998,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1c8cb7b69",
@@ -1015,7 +1015,7 @@
         "현재 공간으로"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1cbd41c41",
@@ -1035,7 +1035,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1cf518719",
@@ -1049,7 +1049,7 @@
         "내 살림 보러 가기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1d1ec0f7a",
@@ -1062,7 +1062,7 @@
         "처리 중"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1d452fceb",
@@ -1078,7 +1078,7 @@
         "내 살림 보러 가기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1d79cde90",
@@ -1095,7 +1095,7 @@
         "취소"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1db02eb6f",
@@ -1109,7 +1109,7 @@
         "내 공간 확인"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1ddc0945a",
@@ -1126,7 +1126,7 @@
         "취소"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1e20645e1",
@@ -1141,7 +1141,7 @@
         "구성원 초대하기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1e53c9864",
@@ -1157,7 +1157,7 @@
         "내 살림 보러 가기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a1e91b80df",
@@ -1170,7 +1170,7 @@
         "처리 중"
       ],
       "functionalEvidence": "not-fully-verified",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a207227e1e",
@@ -1187,7 +1187,7 @@
         "조건·반복·수신자·동의/철회·실패 재시도. 한\n안을 승인된 정책으로 표시하지 않아요."
       ],
       "functionalEvidence": "policy-review-excluded",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "policy-review-excluded"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a20b5fc4ee",
@@ -1204,7 +1204,7 @@
         "대상 가구/물품 식별과 접근 상실·삭제·이미 보\n충된 상태의 처리. 목록 랜딩을 상세 완료로 보고\n하지 않아요."
       ],
       "functionalEvidence": "policy-review-excluded",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "policy-review-excluded"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a20e4d9675",
@@ -1219,7 +1219,7 @@
         "확인"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "representative-render-reviewed"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a210daa200",
@@ -1234,7 +1234,7 @@
         "서버 임시 기본 유형 또는 업데이트 유도·배포 순\n서 중 승인된 정책이 필요해요. 강제 업데이트를\n임의로 추가하지 않아요."
       ],
       "functionalEvidence": "policy-review-excluded",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "policy-review-excluded"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a21381ffa3",
@@ -1250,7 +1250,7 @@
         "상세 랜딩 검토"
       ],
       "functionalEvidence": "policy-review-excluded",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "policy-review-excluded"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a2186aa88e",
@@ -1267,7 +1267,7 @@
         "나중에"
       ],
       "functionalEvidence": "policy-review-excluded",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "policy-review-excluded"
     },
     {
       "id": "2e78bcca-391c-8011-8009-02a27b33798b",
@@ -1282,7 +1282,16 @@
         "구성원 초대하기"
       ],
       "functionalEvidence": "browser-scenario",
-      "visualAcceptance": "pending-full-render-comparison"
+      "visualAcceptance": "source-style-read-full-render-pending"
     }
-  ]
+  ],
+  "styleReview": {
+    "date": "2026-11-29",
+    "sourceStyleBoardCount": 75,
+    "referencePngCount": 7,
+    "appPngCount": 19,
+    "gallery": "style-review/index.html",
+    "wholeBoardVisualApproval": false,
+    "tossHostVerified": false
+  }
 }

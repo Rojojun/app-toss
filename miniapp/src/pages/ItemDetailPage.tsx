@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { Badge, Button, ListRow } from "@toss/tds-mobile";
+import { Badge } from "@toss/tds-mobile";
+import { Button, ListRow } from "../components/DesignControls";
 import { useShop } from "../lib/shop";
 import { QuantitySpinner } from "../components/QuantitySpinner";
 import { AppIcon } from "../components/AppIcon";
@@ -30,7 +31,7 @@ export function ItemDetailPage() {
       <div className="qty-hero">
         <span className="qty-label">지금 남은 수량</span>
         <span className="big-qty">{item.quantity}<small>{item.unit}</small></span>
-        {item.lowStock && <Badge size="small" color="red" variant="weak">부족</Badge>}
+        {item.lowStock && <span className="salim-stock-badge">부족</span>}
         <div className="qty-spinner">
           <QuantitySpinner
             key={item.id}
@@ -54,13 +55,9 @@ export function ItemDetailPage() {
       <div className="section-label">변경 이력</div>
       {history.isPending && <p className="note">변경 이력을 불러오고 있어요.</p>}
       {history.isError && <div className="note" role="alert">변경 이력을 불러오지 못했어요. <Button variant="weak" onClick={() => void history.refetch()}>이력 다시 불러오기</Button></div>}
-      {(history.data ?? []).map((change) => (
-        <ListRow
-          key={change.id}
-          contents={<ListRow.Texts type="2RowTypeA" top={change.actorNickname} bottom={formatWhen(change.createdAt)} />}
-          right={<b>{change.beforeQuantity} → {change.afterQuantity}</b>}
-        />
-      ))}
+      {(history.data ?? []).map(change => <div className="salim-history-row" key={change.id}>
+        <span>{change.actorNickname}</span> · <span>{change.beforeQuantity} → {change.afterQuantity}</span> · <time>{formatWhen(change.createdAt)}</time>
+      </div>)}
       {history.isSuccess && history.data.length === 0 && <p className="note">아직 변경 이력이 없어요.</p>}
       <footer className="item-detail-actions">
         {item.quantity > 0

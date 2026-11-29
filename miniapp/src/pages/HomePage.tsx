@@ -1,11 +1,10 @@
-import { BottomCTA } from "../components/BottomCTA";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { Badge, Button, ListRow, Tab, Top, useBottomSheet } from "@toss/tds-mobile";
+import { useBottomSheet } from "@toss/tds-mobile";
+import { Button, Top, ListRow } from "../components/DesignControls";
 import type { Item } from "../api/types";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { QuantitySpinner } from "../components/QuantitySpinner";
-import { useShop } from "../lib/shop";
 import { useCurrentHousehold, useHousehold, useItems, useStockMutation } from "../hooks";
 import { AppIcon } from "../components/AppIcon";
 import { QueryFailure } from "../components/QueryFailure";
@@ -19,7 +18,6 @@ export function HomePage() {
   const items = useItems(household?.id);
   const stock = useStockMutation();
   const sheet = useBottomSheet();
-  const shop = useShop();
   const [tab, setTab] = useState(0);
 
   const openSpaces = () => sheet.open({
@@ -54,90 +52,39 @@ export function HomePage() {
   const low = all.filter((item) => item.lowStock);
 
   const row = (item: Item) => (
-    <ListRow
-      key={item.id}
-      onClick={() => navigate(`/items/${item.id}`)}
-      left={<CategoryIcon category={item.category} />}
-      contents={
-        <ListRow.Texts
-          type="2RowTypeA"
-          top={<span className="row"><span style={{ fontWeight: 600 }}>{item.name}</span>{item.lowStock && <Badge size="small" color="red" variant="weak">부족</Badge>}</span>}
-          bottom={
-            <span style={{ color: "var(--adaptiveGrey600, #6b7684)" }}>
-              남은 수량 {item.quantity}{item.unit} · 부족 기준 {item.lowStockThreshold}{item.unit}
-              {item.lowStock && (
-                <button
-                  type="button"
-                  className="shop-link"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    void shop(item.name);
-                  }}
-                >
-                  사러 가기
-                </button>
-              )}
-            </span>
-          }
-        />
-      }
-      right={
-        <div onClick={(event) => event.stopPropagation()}>
-          <QuantitySpinner
-            size="small"
-            title={`${item.name} 수량`}
-            number={item.quantity}
-            mode="delta"
-            unit={item.unit}
-            disabled={stock.isPending}
-            onNumberChange={(quantity) => stock.mutate({ item, quantity })}
-          />
-        </div>
-      }
-    />
+    <article className="salim-stock-row" key={item.id}>
+      <CategoryIcon category={item.category} />
+      <div className="salim-stock-main">
+        <button type="button" className="salim-stock-copy" onClick={() => navigate(`/items/${item.id}`)}>
+          <strong>{item.name}</strong>
+          <span>남은 수량 {item.quantity}{item.unit}</span>
+          <small>부족 기준 {item.lowStockThreshold}{item.unit}</small>
+        </button>
+        <div className="salim-stock-controls"><QuantitySpinner size="small" title={`${item.name} 수량`} number={item.quantity} mode="delta" unit={item.unit} disabled={stock.isPending} onNumberChange={quantity => stock.mutate({ item, quantity })} /><span>변경량</span></div>
+      </div>
+    </article>
   );
 
   return (
     <div className="page">
       <Top
-        title={
-          <button
-            type="button"
-            className="title-btn"
-            onClick={openSpaces}
-          >
-            {household?.name ?? "우리집"}<AppIcon name="chevronDown" size={16} />
-          </button>
-        }
+        title={household.name}
         subtitleBottom={<span className="muted">{household.householdType === "SINGLE" ? "1인가구" : "다인가구"}{detail ? ` · 멤버 ${detail.members.length}명` : ""}</span>}
-        right={
-          <span className="top-right row">
-            <button type="button" className="member-btn" aria-label="내 설정" disabled={!household} onClick={() => household && navigate(`/settings/${household.id}`)}>
-              <AppIcon name="settings" />
-            </button>
-            <button type="button" className="member-btn" aria-label="멤버" onClick={() => navigate("/members")}>
-              <AppIcon name="users" />
-              {detail && <em>{detail.members.length}</em>}
-            </button>
-          </span>
-        }
+
       />
-      <div className="hero-card">
+      {all.length > 0 && <><div className="hero-card">
         <b>부족한 물품 {low.length}개</b>
         <span>전체 물품 {all.length}개</span>
       </div>
-      <Tab onChange={setTab}>
-        <Tab.Item selected={tab === 0}>부족 {low.length}</Tab.Item>
-        <Tab.Item selected={tab === 1}>전체 {all.length}</Tab.Item>
-      </Tab>
+      <nav className="salim-tabs" aria-label="물품 목록">
+        <button type="button" aria-pressed={tab === 0} onClick={() => setTab(0)}>부족 {low.length}</button>
+        <button type="button" aria-pressed={tab === 1} onClick={() => setTab(1)}>전체 {all.length}</button>
+      </nav></>}
       {all.length === 0 ? (
-        <div className="center" style={{ minHeight: "35vh" }}>
+        <div className="salim-empty-stock">
           <p>아직 등록한 물품이 없어요.</p>
           <p className="muted">{household.householdType === "FAMILY" ? "함께 쓰는 생필품부터 하나씩 등록해 보세요." : "자주 쓰는 생필품부터 하나씩 등록해 보세요."}</p>
-          <Button onClick={() => navigate("/items/new")}>첫 물품 등록하기</Button>
-          {household.householdType === "FAMILY"
-            ? <Button variant="weak" onClick={() => navigate("/invite")}>구성원 초대하기</Button>
-            : <Button variant="weak" onClick={() => navigate(`/settings/${household.id}`)}>내 설정</Button>}
+
         </div>
       ) : tab === 0 ? (
         <>
@@ -151,7 +98,13 @@ export function HomePage() {
           {all.length === 0 && !items.isPending && <p className="note" style={{ textAlign: "center" }}>아직 등록한 물품이 없어요.</p>}
         </>
       )}
-      <BottomCTA.Single fixed onClick={() => navigate("/items/new")}><span className="icon-label"><AppIcon name="plus" /> 물품 추가</span></BottomCTA.Single>
+      <footer className="settings-actions home-actions">
+        <Button display="block" onClick={() => navigate("/items/new")}>{all.length === 0 ? "첫 물품 등록하기" : "물품 추가"}</Button>
+        {all.length === 0
+          ? <Button display="block" variant="weak" onClick={() => navigate(household.householdType === "FAMILY" ? "/invite" : `/settings/${household.id}`)}>{household.householdType === "FAMILY" ? "구성원 초대하기" : "내 설정"}</Button>
+          : <Button display="block" variant="weak" onClick={tab === 0 ? openSpaces : () => navigate("/members")}>{tab === 0 ? "공간 선택" : "멤버 보기"}</Button>}
+
+      </footer>
     </div>
   );
 }

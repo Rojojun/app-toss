@@ -1,6 +1,6 @@
 import type { ItemCategory } from "../api/types";
 import { AppIcon } from "./AppIcon";
-import logoUrl from "../assets/logo.svg";
+import logoUrl from "../assets/penpot-logo.png";
 
 const STYLE: Record<ItemCategory, { readonly bg: string; readonly fg: string; readonly icon: "droplets" | "sparkles" | "washingMachine" | "utensils" | "more" }> = {
   TOILETRIES: { bg: "#E8F3FF", fg: "#3182F6", icon: "droplets" },
@@ -10,8 +10,8 @@ const STYLE: Record<ItemCategory, { readonly bg: string; readonly fg: string; re
   OTHER: { bg: "#F2F4F6", fg: "#8B95A1", icon: "more" },
 };
 
-export function CategoryIcon({ category, size = 40 }: { readonly category: ItemCategory; readonly size?: number }) {
-  const { bg, fg, icon } = STYLE[category];
+export function CategoryIcon({ category, size = 42 }: { readonly category: ItemCategory; readonly size?: number }) {
+  const { icon } = STYLE[category];
 
   return (
     <span
@@ -19,15 +19,15 @@ export function CategoryIcon({ category, size = 40 }: { readonly category: ItemC
       style={{
         width: size,
         height: size,
-        borderRadius: size * 0.3,
-        background: bg,
-        color: fg,
+        borderRadius: size * (12 / 42),
+        background: "var(--salim-weak)",
+        color: "var(--salim-blue)",
         display: "grid",
         placeItems: "center",
         flex: "none",
       }}
     >
-      <AppIcon name={icon} size={size * 0.55} />
+      <AppIcon name={icon} size={Math.round(size * (22 / 42))} />
     </span>
   );
 }
@@ -67,5 +67,5 @@ export function Avatar({ name, seed, size = 40 }: { readonly name: string; reado
 
 // 확정한 앱 아이콘(design/icons/logo.svg)을 그대로 쓴다.
 export function LogoMark({ size = 112 }: { readonly size?: number }) {
-  return <img src={logoUrl} alt="살림잇다" width={size} height={size} style={{ borderRadius: size * 0.22, display: "block", boxShadow: "0 8px 22px rgba(27,107,239,.28)" }} />;
+  return <img src={logoUrl} alt="살림잇다" width={size} height={size} style={{ borderRadius: size * 0.22, display: "block" }} />;
 }

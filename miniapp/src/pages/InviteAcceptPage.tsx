@@ -2,7 +2,8 @@ import { BottomCTA } from "../components/BottomCTA";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Result, TextField } from "@toss/tds-mobile";
+
+import { Button, TextField, Result } from "../components/DesignControls";
 import { acceptInvitation, getMe, previewInvitation } from "../api/endpoints";
 import { LogoMark } from "../components/CategoryIcon";
 import { selectHousehold } from "../hooks";
@@ -68,28 +69,13 @@ export function InviteAcceptPage({ token }: { readonly token: string }) {
       />
     );
 
-  return (
-    <div className="page">
-      <div className="hero" style={{ paddingTop: 72, paddingBottom: 28 }}>
-        <LogoMark size={112} />
-        <h1>'{preview.data.householdName}'에<br />초대받았어요</h1>
-        <p>참여하면 집에 있는 물품과<br />남은 수량을 함께 볼 수 있어요.</p>
-      </div>
-      <TextField
-        variant="box"
-        label="이 공간에서 쓸 내 이름"
-        aria-label="이 공간에서 쓸 내 이름"
-        labelOption="sustain"
-        placeholder="예시) 나"
-        value={nickname}
-        maxLength={20}
-        hasError={accept.isError}
-        help={accept.isError ? "참여하지 못했어요. 다시 시도해 주세요." : undefined}
-        onChange={(e) => setNickname(e.target.value)}
-      />
-      <BottomCTA.Single fixed disabled={!nickname.trim() || accept.isPending} loading={accept.isPending} onClick={() => accept.mutate()}>
-        참여하기
-      </BottomCTA.Single>
-    </div>
-  );
+  return <div className="settings-page">
+    <nav className="settings-navigation"><button type="button" className="settings-back" aria-label="뒤로" disabled={accept.isPending} onClick={() => navigate("/join")}><AppIcon name="chevronLeft" /></button></nav>
+    <main className="settings-content">
+      <header className="settings-heading"><h1 className="settings-title">{preview.data.householdName}에<br />초대받았어요</h1><p className="settings-description">참여하면 물품과 남은 수량을 함께 볼 수 있어요.</p></header>
+      <TextField variant="box" label="이 공간에서 쓸 내 이름" aria-label="이 공간에서 쓸 내 이름" value={nickname} maxLength={20} placeholder="예시) 나" disabled={accept.isPending} hasError={accept.isError} help={accept.isError ? "참여하지 못했어요. 다시 시도해 주세요." : undefined} onChange={e => setNickname(e.target.value)} />
+      <div className="settings-notice"><strong>참여하기를 누르면 함께 관리해요</strong><p>링크를 확인하는 동안에는 아직 구성원이 아니에요.</p></div>
+    </main>
+    <footer className="settings-actions"><Button display="block" disabled={!nickname.trim() || accept.isPending} loading={accept.isPending} onClick={() => accept.mutate()}>참여하기</Button><Button display="block" variant="weak" disabled={accept.isPending} onClick={() => navigate("/", { replace: true })}>나중에</Button></footer>
+  </div>;
 }
