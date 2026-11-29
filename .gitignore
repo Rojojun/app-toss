@@ -73,3 +73,7 @@ infra/terraform/*.tfplan
 
 miniapp/test-results/
 miniapp/playwright-report/
+
+# Generated Apps in Toss upload receipt/checksum
+miniapp/deployment-result.json
+miniapp/*.ait.sha256

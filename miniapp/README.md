@@ -36,3 +36,7 @@ AIT_APP_NAME=<앱 이름> VITE_API_BASE=https://<서버 주소>/api/v1 npm run b
 | `VITE_SHOP_URL` | "사러 가기"가 열 주소(선택, `{q}`는 물품 이름). 비우면 안내만 한다 |
 
 번들 업로드와 테스트 절차는 [docs/04-connectivity-test.md](../docs/04-connectivity-test.md)를 참고하세요.
+
+## 자동 업로드
+
+main CI 성공 후 `.ait`를 토스 콘솔에 자동 업로드합니다. 최초 GitHub Secret 설정과 실행/결과 확인은 [미니앱 자동 업로드](../docs/18-miniapp-auto-deploy.md)를 참고하세요. 최종 검토 요청·승인·출시는 콘솔에서 진행합니다.

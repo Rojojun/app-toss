@@ -1,0 +1,81 @@
+name: Upload miniapp to Apps in Toss
+
+on:
+  workflow_run:
+    workflows: [ci]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# Uploads cannot be rolled back by cancelling a job. Finish one upload at a time.
+concurrency:
+  group: miniapp-console-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: miniapp
+    env:
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      AIT_APP_NAME: salim-link
+      VITE_API_BASE: https://api.me-rojojun.dev/api/v1
+    steps:
+      - name: Require successful main CI for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: .
+        run: |
+          set -euo pipefail
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&branch=main&head_sha=$DEPLOY_SHA&status=success&per_page=1" --jq '.workflow_runs | length')
+          if [[ "$count" != "1" ]]; then
+            echo "::error::This commit must pass the main push CI before upload."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: miniapp/package-lock.json
+      - run: npm ci
+      - name: Build the console bundle
+        run: |
+          set -euo pipefail
+          npm run build
+          sha256sum salim-link.ait > salim-link.ait.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miniapp-${{ env.DEPLOY_SHA }}-${{ github.run_attempt }}
+          path: |
+            miniapp/salim-link.ait
+            miniapp/salim-link.ait.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload bundle and record the test scheme
+        env:
+          APPS_IN_TOSS_API_KEY: ${{ secrets.APPS_IN_TOSS_API_KEY }}
+        run: node scripts/deploy-console.mjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: miniapp-upload-${{ github.run_id }}-${{ github.run_attempt }}
+          path: miniapp/deployment-result.json
+          if-no-files-found: error
+          retention-days: 30
