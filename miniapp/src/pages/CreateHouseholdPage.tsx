@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button, TextField } from "@toss/tds-mobile";
+import { Button, TextField } from "../components/DesignControls";
 import { createHousehold, getMe } from "../api/endpoints";
 import { isApiError } from "../api/client";
 import type { HouseholdType, Me } from "../api/types";
@@ -113,11 +113,11 @@ export function CreateHouseholdPage() {
   return (
     <div className="settings-page">
       <nav className="settings-navigation">
-        <button type="button" className="settings-back" disabled={create.isPending} onClick={() => setStep("type")}><AppIcon name="chevronLeft" /> 뒤로</button>
+        <button type="button" className="settings-back" aria-label="뒤로" disabled={create.isPending} onClick={() => setStep("type")}><AppIcon name="chevronLeft" /></button>
       </nav>
       <main className="settings-content">
       <header className="settings-heading"><h1 className="settings-title">내 살림 공간의<br />이름을 지어주세요</h1>
-      <p className="settings-description">선택한 유형 <span className="settings-badge">{draft.householdType === "SINGLE" ? "1인가구" : "다인가구"}</span></p></header>
+      <p className="settings-description">선택한 유형 · <span className="settings-badge">{draft.householdType === "SINGLE" ? "1인가구" : "다인가구"}</span></p></header>
       <div className="stack">
         <TextField variant="box" label="공간 이름" aria-label="공간 이름" labelOption="sustain" placeholder={draft.householdType === "SINGLE" ? "예시) 나의 살림" : "예시) 우리집"}
           value={draft.name} maxLength={100} disabled={create.isPending} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
@@ -131,11 +131,11 @@ export function CreateHouseholdPage() {
           maxLength={20}
           disabled={create.isPending}
           hasError={create.isError}
-          help={create.isError ? (isApiError(create.error) ? create.error.message : "만들지 못했어요. 다시 시도해 주세요.") : "이름은 나중에 바꿀 수 있어요."}
+          help={create.isError ? (isApiError(create.error) ? create.error.message : "만들지 못했어요. 다시 시도해 주세요.") : "멤버들에게 이 이름으로 보여요."}
           onChange={(e) => setDraft({ ...draft, nickname: e.target.value })}
         />
       </div>
-      <div className="settings-notice"><p>{draft.householdType === "SINGLE" ? "혼자 관리하는 공간이에요. 누군가를 초대하려면 다인가구로 변경해 주세요." : "공간을 만든 뒤 가족이나 동거인을 초대할 수 있어요."}</p></div>
+      <div className="settings-notice"><strong>{draft.householdType === "SINGLE" ? "혼자 관리하는 공간이에요" : "함께 관리하는 공간이에요"}</strong><p>{draft.householdType === "SINGLE" ? "누군가를 초대하려면 다인가구로 변경해 주세요." : "공간을 만든 뒤 가족이나 동거인을 초대할 수 있어요."}</p></div>
       </main>
       <footer className="settings-actions"><Button display="block" disabled={!draft.householdType || !draft.name.trim() || !draft.nickname.trim() || create.isPending} loading={create.isPending} onClick={() => {
         if (submitting.current) return;
@@ -143,7 +143,7 @@ export function CreateHouseholdPage() {
         create.mutate();
       }}>
         {draft.householdType === "FAMILY" ? "우리집 시작하기" : "내 살림 시작하기"}
-      </Button></footer>
+      </Button><Button display="block" variant="weak" disabled={create.isPending} onClick={() => setStep("type")}>유형 다시 고르기</Button></footer>
     </div>
   );
 }

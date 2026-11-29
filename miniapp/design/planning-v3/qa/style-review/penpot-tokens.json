@@ -1,0 +1,322 @@
+[
+  {
+    "name": "salim/light",
+    "tokens": [
+      {
+        "name": "salim.color.ink",
+        "type": "color",
+        "value": "#191F28"
+      },
+      {
+        "name": "salim.color.body",
+        "type": "color",
+        "value": "#4E5968"
+      },
+      {
+        "name": "salim.color.muted",
+        "type": "color",
+        "value": "#6B7684"
+      },
+      {
+        "name": "salim.color.line",
+        "type": "color",
+        "value": "#E5E8EB"
+      },
+      {
+        "name": "salim.color.surface",
+        "type": "color",
+        "value": "#F2F4F6"
+      },
+      {
+        "name": "salim.color.blue",
+        "type": "color",
+        "value": "#3182F6"
+      },
+      {
+        "name": "salim.color.deep",
+        "type": "color",
+        "value": "#1B64DA"
+      },
+      {
+        "name": "salim.color.weak",
+        "type": "color",
+        "value": "#E8F3FF"
+      },
+      {
+        "name": "salim.color.white",
+        "type": "color",
+        "value": "#FFFFFF"
+      },
+      {
+        "name": "salim.color.warning",
+        "type": "color",
+        "value": "#FFF6E7"
+      },
+      {
+        "name": "salim.color.amber",
+        "type": "color",
+        "value": "#80530A"
+      },
+      {
+        "name": "salim.color.red",
+        "type": "color",
+        "value": "#D12939"
+      },
+      {
+        "name": "salim.color.redWeak",
+        "type": "color",
+        "value": "#FFEEEE"
+      },
+      {
+        "name": "salim.font.size14",
+        "type": "fontSizes",
+        "value": "14"
+      },
+      {
+        "name": "salim.font.size26",
+        "type": "fontSizes",
+        "value": "26"
+      },
+      {
+        "name": "salim.font.size17",
+        "type": "fontSizes",
+        "value": "17"
+      },
+      {
+        "name": "salim.font.size16",
+        "type": "fontSizes",
+        "value": "16"
+      },
+      {
+        "name": "salim.font.size13",
+        "type": "fontSizes",
+        "value": "13"
+      },
+      {
+        "name": "salim.font.size12",
+        "type": "fontSizes",
+        "value": "12"
+      },
+      {
+        "name": "salim.font.size15",
+        "type": "fontSizes",
+        "value": "15"
+      },
+      {
+        "name": "salim.font.size20",
+        "type": "fontSizes",
+        "value": "20"
+      },
+      {
+        "name": "salim.font.size56",
+        "type": "fontSizes",
+        "value": "56"
+      },
+      {
+        "name": "salim.font.size22",
+        "type": "fontSizes",
+        "value": "22"
+      },
+      {
+        "name": "salim.radius.r7",
+        "type": "borderRadius",
+        "value": "7"
+      },
+      {
+        "name": "salim.radius.r8",
+        "type": "borderRadius",
+        "value": "8"
+      },
+      {
+        "name": "salim.radius.r12",
+        "type": "borderRadius",
+        "value": "12"
+      },
+      {
+        "name": "salim.radius.r14",
+        "type": "borderRadius",
+        "value": "14"
+      },
+      {
+        "name": "salim.radius.r16",
+        "type": "borderRadius",
+        "value": "16"
+      },
+      {
+        "name": "salim.radius.r24",
+        "type": "borderRadius",
+        "value": "24"
+      },
+      {
+        "name": "salim.color.selected",
+        "type": "color",
+        "value": "#F2F8FF"
+      },
+      {
+        "name": "salim.opacity.hotspot",
+        "type": "opacity",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "salim/dark",
+    "tokens": [
+      {
+        "name": "salim.color.ink",
+        "type": "color",
+        "value": "#F2F4F6"
+      },
+      {
+        "name": "salim.color.body",
+        "type": "color",
+        "value": "#D1D6DB"
+      },
+      {
+        "name": "salim.color.muted",
+        "type": "color",
+        "value": "#ADB5BD"
+      },
+      {
+        "name": "salim.color.line",
+        "type": "color",
+        "value": "#454D57"
+      },
+      {
+        "name": "salim.color.surface",
+        "type": "color",
+        "value": "#252B33"
+      },
+      {
+        "name": "salim.color.blue",
+        "type": "color",
+        "value": "#79AEFF"
+      },
+      {
+        "name": "salim.color.deep",
+        "type": "color",
+        "value": "#8FBCFF"
+      },
+      {
+        "name": "salim.color.weak",
+        "type": "color",
+        "value": "#183354"
+      },
+      {
+        "name": "salim.color.white",
+        "type": "color",
+        "value": "#101318"
+      },
+      {
+        "name": "salim.color.warning",
+        "type": "color",
+        "value": "#3B2C18"
+      },
+      {
+        "name": "salim.color.amber",
+        "type": "color",
+        "value": "#FFD79B"
+      },
+      {
+        "name": "salim.color.red",
+        "type": "color",
+        "value": "#FF9AA5"
+      },
+      {
+        "name": "salim.color.redWeak",
+        "type": "color",
+        "value": "#401F28"
+      },
+      {
+        "name": "salim.font.size14",
+        "type": "fontSizes",
+        "value": "14"
+      },
+      {
+        "name": "salim.font.size26",
+        "type": "fontSizes",
+        "value": "26"
+      },
+      {
+        "name": "salim.font.size17",
+        "type": "fontSizes",
+        "value": "17"
+      },
+      {
+        "name": "salim.font.size16",
+        "type": "fontSizes",
+        "value": "16"
+      },
+      {
+        "name": "salim.font.size13",
+        "type": "fontSizes",
+        "value": "13"
+      },
+      {
+        "name": "salim.font.size12",
+        "type": "fontSizes",
+        "value": "12"
+      },
+      {
+        "name": "salim.font.size15",
+        "type": "fontSizes",
+        "value": "15"
+      },
+      {
+        "name": "salim.font.size20",
+        "type": "fontSizes",
+        "value": "20"
+      },
+      {
+        "name": "salim.font.size56",
+        "type": "fontSizes",
+        "value": "56"
+      },
+      {
+        "name": "salim.font.size22",
+        "type": "fontSizes",
+        "value": "22"
+      },
+      {
+        "name": "salim.radius.r7",
+        "type": "borderRadius",
+        "value": "7"
+      },
+      {
+        "name": "salim.radius.r8",
+        "type": "borderRadius",
+        "value": "8"
+      },
+      {
+        "name": "salim.radius.r12",
+        "type": "borderRadius",
+        "value": "12"
+      },
+      {
+        "name": "salim.radius.r14",
+        "type": "borderRadius",
+        "value": "14"
+      },
+      {
+        "name": "salim.radius.r16",
+        "type": "borderRadius",
+        "value": "16"
+      },
+      {
+        "name": "salim.radius.r24",
+        "type": "borderRadius",
+        "value": "24"
+      },
+      {
+        "name": "salim.color.selected",
+        "type": "color",
+        "value": "#19324E"
+      },
+      {
+        "name": "salim.opacity.hotspot",
+        "type": "opacity",
+        "value": "0"
+      }
+    ]
+  }
+]

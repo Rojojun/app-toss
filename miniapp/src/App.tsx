@@ -1,5 +1,6 @@
+import { Button, Result } from "./components/DesignControls";
 import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
-import { Button, Result, Skeleton } from "@toss/tds-mobile";
+import { Skeleton } from "@toss/tds-mobile";
 import { useSession } from "./session";
 import { useCurrentHousehold } from "./hooks";
 import { StartPage } from "./pages/StartPage";
@@ -14,11 +15,10 @@ import { JoinInvitationPage } from "./pages/JoinInvitationPage";
 import { QueryFailure } from "./components/QueryFailure";
 
 function Loading() {
-  return (
-    <div className="pad" style={{ paddingTop: 80 }}>
-      <Skeleton pattern="topList" />
-    </div>
-  );
+  return <div className="settings-page"><main className="settings-content salim-loading-page">
+    <h1 className="settings-title">내 살림을 불러오고 있어요</h1><p className="settings-description">잠시만 기다려 주세요.</p>
+    <div className="salim-skeleton" aria-label="불러오는 중" role="status"><i /><i /><i /></div>
+  </main></div>;
 }
 
 function Landing() {

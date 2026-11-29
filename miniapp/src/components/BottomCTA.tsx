@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Button } from "@toss/tds-mobile";
+import { Button } from "./DesignControls";
 
 type Props = ComponentProps<typeof Button> & { readonly fixed?: boolean };
 function Single({ fixed = false, ...props }: Props) {

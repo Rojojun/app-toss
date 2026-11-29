@@ -1,9 +1,14 @@
-import { test, expect, type APIRequestContext, type Page } from "@playwright/test";
+import { test, expect, type APIRequestContext, type Page, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 const api = "http://127.0.0.1:18181/api/v1";
 type Actor = { code: string; id: string; token: string };
 
+async function designShot(page: Page, testInfo: TestInfo, name: string) {
+  await page.locator('button').evaluateAll(nodes => { for (const n of nodes) if (n.textContent === 'AIT') n.style.visibility = 'hidden'; });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: testInfo.outputPath(name), fullPage: true, animations: 'disabled' });
+}
 async function actor(request: APIRequestContext): Promise<Actor> {
   const code = `salim-preview-e2e-${randomUUID()}`;
   const response = await request.post(`${api}/auth/toss/exchange`, { data: { code } });
@@ -40,7 +45,7 @@ async function ownerReview(page: Page, sourceId: string) {
   await page.getByRole("button", { name: "다음", exact: true }).click();
   await page.getByRole("button", { name: /민지/ }).click();
   await page.getByRole("button", { name: "선택한 구성원에게 양도하기" }).click();
-  await expect(page.getByText("기존 가구의 초대 코드는 유지돼요", { exact: true })).toBeVisible();
+  await expect(page.getByText("기존 가구는 그대로예요", { exact: true })).toBeVisible();
 }
 
 test("H01/H02: explicit type selection, saved draft and SINGLE creation", async ({ page, request }) => {
@@ -59,11 +64,13 @@ test("H01/H02: explicit type selection, saved draft and SINGLE creation", async 
   expect(me.households).toHaveLength(1);expect(me.households[0].householdType).toBe("SINGLE");
 });
 
-test("H07/H09/H10/H15: owner split is atomic, completion survives old-household denial and reload", async ({ page, request }) => {
+test("H07/H09/H10/H15: owner split is atomic, completion survives old-household denial and reload", async ({ page, request }, testInfo) => {
   const f = await fixture(request);await signIn(page, f.owner, f.source.id);
   await ownerReview(page, f.source.id);
   await page.getByRole("button", { name: "양도하고 1인가구 시작", exact: true }).click();
   await expect(page.getByRole("heading", { name: /나만의 살림 공간이/ })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 794 });
+  await designShot(page, testInfo, 'E12-owner-complete.png');
   // A query for the departed source really is forbidden; it must not replace the receipt UI.
   const sourceRead = await request.get(`${api}/households/${f.source.id}`, { headers: { Authorization: `Bearer ${f.owner.token}` } });
   expect(sourceRead.status()).toBe(404);
@@ -81,7 +88,7 @@ test("H07/H09/H10/H15: owner split is atomic, completion survives old-household 
   await expect(page).toHaveURL(/\/items$/);
 });
 
-test("H08: member split keeps the original owner and does not claim a transfer", async ({ page, request }) => {
+test("H08: member split keeps the original owner and does not claim a transfer", async ({ page, request }, testInfo) => {
   const f = await fixture(request);await signIn(page, f.members[0], f.source.id);
   await page.goto(`/settings/${f.source.id}`);
   await page.getByRole("button", { name: /가구 유형/ }).click();
@@ -90,6 +97,8 @@ test("H08: member split keeps the original owner and does not claim a transfer",
   await expect(page.getByLabel("변경 내용 확인")).not.toContainText("새 가구장");
   await page.getByRole("button", { name: "나와서 1인가구 시작", exact: true }).click();
   await expect(page.getByText("기존 가구에서 나왔어요.")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 794 });
+  await designShot(page, testInfo, 'E17-member-complete.png');
   await expect(page.getByText(/님에게 가구장을 양도/)).toHaveCount(0);
   const old = await call(request, f.owner, `/households/${f.source.id}`);
   expect(old.myRole).toBe("OWNER");expect(old.members).toHaveLength(3);
@@ -278,7 +287,7 @@ test("D04/D06/D22: issuance is preserved and failed revoke stays retryable", asy
   expect(revoked).toBe(2);
 });
 
-test("F03: unavailable clipboard still provides the shopping instruction", async ({ page, request }) => {
+test("F03: unavailable clipboard still provides the shopping instruction", async ({ page, request }, testInfo) => {
   const f = await fixture(request); await signIn(page, f.owner, f.source.id);
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
   await page.goto(`/items/${f.item.id}`);
@@ -286,6 +295,8 @@ test("F03: unavailable clipboard still provides the shopping instruction", async
   await expect(page.getByText('2 → 0', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: '사러 가기', exact: true }).click();
   await expect(page.getByText("토스 앱 아래의 '쇼핑' 탭에서 '치약'을 검색해 보세요.")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 794 });
+  await designShot(page, testInfo, 'F03-copy-failure.png');
 });
 
 test("responsive evidence: main screens at 320px and 390px stay within viewport", async ({ page, request }, testInfo) => {
@@ -359,4 +370,130 @@ test("C09: quantity entry honors the server integer range without silent truncat
   await expect(page.getByRole('button', { name: '10000개 사용' })).toBeDisabled();
   await page.getByRole('button', { name: '10000개 추가' }).click();
   await expect(page.getByText('2 → 10002', { exact: true })).toBeVisible();
+});
+
+test("Penpot style evidence: entry, forms, members and owner review", async ({ page, request }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 794 });
+  const f = await fixture(request); await signIn(page, f.owner, f.source.id);
+  for (const [name, path, ready] of [['B01-home', '/items', '함께 쓰는 집'], ['C02-detail', `/items/${f.item.id}`, '치약'], ['E01-settings', `/settings/${f.source.id}`, '내 설정']]) {
+    await page.goto(path);
+    await expect(page.getByText(ready, { exact: false }).first()).toBeVisible();
+    await page.getByRole('button', { name: 'AIT', exact: true }).evaluate(n => { n.style.visibility = 'hidden'; });
+    await page.screenshot({ path: testInfo.outputPath(`${name}.png`), fullPage: true });
+    if (name === 'C02-detail') {
+      await page.getByRole('button', { name: '변경량 1개, 직접 입력' }).click();
+      await expect(page.getByLabel('추가하거나 사용할 수량')).toBeVisible();
+      await designShot(page, testInfo, 'C04-quantity-input.png');
+      await page.getByRole('button', { name: '취소', exact: true }).click();
+    }
+
+  }
+  await page.goto('/invite');
+  await expect(page.getByRole('heading', { name: '초대 링크 만들기' })).toBeVisible();
+  await designShot(page, testInfo, 'D03-invite-create.png');
+  await page.goto('/start');
+  await expect(page.getByRole('button', { name: '내 살림 시작하기' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '내 살림 시작하기', exact: true })).toHaveCSS('background-color', 'rgb(27, 100, 218)');
+  await page.getByRole('button', { name: 'AIT', exact: true }).evaluate(n => { n.style.visibility = 'hidden'; });
+  await designShot(page, testInfo, 'A01-start.png');
+  await page.goto('/create');
+  await page.getByRole('button', { name: /1인가구 나만의/ }).click();
+  await page.getByRole('button', { name: '다음', exact: true }).click();
+  await page.getByLabel('공간 이름', { exact: true }).fill('나의 살림');
+  await page.getByLabel('이 공간에서 쓸 내 이름', { exact: true }).fill('준');
+  await expect(page.getByRole('button', { name: '내 살림 시작하기', exact: true })).toBeEnabled();
+  await page.getByRole('heading').click();
+  await designShot(page, testInfo, 'A04-create.png');
+  await page.goto('/items/new');
+  await expect(page.getByLabel('이름', { exact: true })).toBeVisible();
+  await page.getByLabel('이름', { exact: true }).fill('치약');
+  await page.locator('.kv').filter({ hasText: '지금 수량' }).getByRole('button').click();
+  await page.getByLabel('숫자', { exact: true }).fill('2');
+  await page.getByRole('button', { name: '확인', exact: true }).click();
+  await expect(page.locator('.salim-numeric-sheet')).toHaveCount(0);
+  await expect(page.getByLabel('이름', { exact: true })).toHaveValue('치약');
+  await designShot(page, testInfo, 'C01-item-form.png');
+  await page.goto('/members');
+  await expect(page.getByRole('heading', { name: '멤버 4명' })).toBeVisible();
+  await designShot(page, testInfo, 'D11-members.png');
+  await page.getByRole('button', { name: '가구장 넘기기', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '민지', exact: true }).click();
+  await expect(page.getByRole('button', { name: '넘기기', exact: true })).toBeVisible();
+  await designShot(page, testInfo, 'D14-transfer-confirm.png');
+  await (await import('node:fs/promises')).writeFile(testInfo.outputPath('confirm-dom.html'), await page.locator('[role="alertdialog"], [role="dialog"]').last().evaluate(n => n.outerHTML));
+  await page.getByRole('button', { name: '취소', exact: true }).click();
+  await ownerReview(page, f.source.id);
+  await designShot(page, testInfo, 'E05-owner-review.png');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/start');
+  await expect(page.getByRole('button', { name: '내 살림 시작하기', exact: true })).toHaveCSS('background-color', 'rgb(143, 188, 255)');
+  await designShot(page, testInfo, 'A01-start-dark.png');
+
+});
+
+
+test("D17/D20: nickname form keeps draft on failure and retries in the same space", async ({ page, request }, testInfo) => {
+  const f = await fixture(request); await signIn(page, f.owner, f.source.id);
+  await page.setViewportSize({ width: 390, height: 794 });
+  let saves = 0;
+  await page.route(`**/api/v1/households/${f.source.id}/membership`, route => {
+    if (route.request().method() !== 'PATCH') return route.continue();
+    saves++;
+    return saves === 1 ? route.fulfill({ status: 503, json: { code: 'INTERNAL_ERROR' } }) : route.continue();
+  });
+  await page.goto('/members');
+  await page.getByRole('button', { name: '더보기', exact: true }).first().click();
+  await designShot(page, testInfo, 'D20-own-menu.png');
+  await page.getByRole('dialog').getByRole('button', { name: '내 이름 바꾸기', exact: true }).click();
+  await page.getByLabel('내 이름', { exact: true }).fill('준');
+  await page.getByRole('heading', { name: '내 이름 바꾸기' }).click();
+  await designShot(page, testInfo, 'D17-nickname.png');
+  await page.getByRole('button', { name: '저장', exact: true }).click();
+  await expect(page.getByText('이름을 저장하지 못했어요. 다시 시도해 주세요.')).toBeVisible();
+  await expect(page.getByLabel('내 이름', { exact: true })).toHaveValue('준');
+  await page.getByRole('button', { name: '저장', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '멤버 4명' })).toBeVisible();
+  expect((await call(request, f.owner, `/households/${f.source.id}`)).myNickname).toBe('준');
+  expect(saves).toBe(2);
+});
+
+
+test("E15: cancelling a space name edit never submits the rename form", async ({ page, request }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 794 });
+  const f = await fixture(request); await signIn(page, f.owner, f.source.id);
+  let changes = 0;
+  page.on('request', r => { if (r.method() === 'PATCH' && r.url().endsWith(`/households/${f.source.id}`)) changes++; });
+  await page.goto(`/settings/${f.source.id}`);
+  await page.getByRole('button', { name: '공간 이름 변경', exact: true }).click();
+  await page.getByLabel('공간 이름', { exact: true }).fill('바뀐 공간');
+  await designShot(page, testInfo, 'E15-rename.png');
+  await page.getByRole('button', { name: '취소', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '내 설정', exact: true })).toBeVisible();
+  expect(changes).toBe(0);
+  expect((await call(request, f.owner, `/households/${f.source.id}`)).name).toBe('함께 쓰는 집');
+  await page.getByRole('button', { name: '공간 이름 변경', exact: true }).click();
+  await page.getByLabel('공간 이름', { exact: true }).fill('바뀐 공간');
+  await page.getByRole('button', { name: '저장', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '내 설정', exact: true })).toBeVisible();
+  expect((await call(request, f.owner, `/households/${f.source.id}`)).name).toBe('바뀐 공간');
+  expect(changes).toBe(1);
+});
+
+
+test("D02: invitation preview does not join until explicit acceptance", async ({ page, request }, testInfo) => {
+  const f = await fixture(request); const who = await actor(request); await signIn(page, who);
+  await page.setViewportSize({ width: 390, height: 794 });
+  await page.goto(`/invite?token=${f.invite.token}`);
+  await page.getByLabel('이 공간에서 쓸 내 이름', { exact: true }).fill('준');
+  await expect(page.getByRole('button', { name: '참여하기', exact: true })).toBeEnabled();
+  await designShot(page, testInfo, 'D02-accept.png');
+  expect((await call(request, who, '/me')).households).toHaveLength(0);
+  await page.getByRole('button', { name: '나중에', exact: true }).click();
+  await expect(page).toHaveURL(/\/start$/);
+  expect((await call(request, who, '/me')).households).toHaveLength(0);
+  await page.goto(`/invite?token=${f.invite.token}`);
+  await page.getByLabel('이 공간에서 쓸 내 이름', { exact: true }).fill('준');
+  await page.getByRole('button', { name: '참여하기', exact: true }).click();
+  await expect(page).toHaveURL(/\/items$/);
+  expect((await call(request, who, `/households/${f.source.id}`)).myNickname).toBe('준');
 });

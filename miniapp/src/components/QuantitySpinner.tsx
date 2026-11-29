@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
-import { Button, TextField, useBottomSheet } from "@toss/tds-mobile";
+import { useBottomSheet } from "@toss/tds-mobile";
+import { Button, TextField } from "./DesignControls";
 import { AppIcon } from "./AppIcon";
 import { adjustedStock } from "../lib/stock-adjustment";
 
@@ -8,7 +9,7 @@ const MAX = 2_147_483_647;
 
 const clamp = (value: number): number => Math.min(MAX, Math.max(MIN, value));
 
-function InputSheet({ initial, title, min = 0, onSubmit }: { readonly initial: number; readonly title: string; readonly min?: number; readonly onSubmit: (value: number) => void }) {
+function InputSheet({ initial, title, min = 0, current, onCancel, onSubmit }: { readonly initial: number; readonly title: string; readonly min?: number; readonly current?: string; readonly onCancel: () => void; readonly onSubmit: (value: number) => void }) {
   const [text, setText] = useState(String(initial));
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const digits = text.replace(/\D/g, "");
@@ -28,8 +29,9 @@ function InputSheet({ initial, title, min = 0, onSubmit }: { readonly initial: n
   }, []);
 
   return (
-    <div className="stack" style={{ paddingBottom: 24, transform: `translateY(-${keyboardHeight}px)` }}>
-      <h3 className="sheet-title">{title}</h3>
+    <div className="settings-page salim-quantity-form" style={{ paddingBottom: keyboardHeight }}>
+      <nav className="settings-navigation"><button type="button" className="settings-back" aria-label="취소하고 돌아가기" onClick={onCancel}><AppIcon name="chevronLeft" /></button></nav>
+      <main className="settings-content"><header className="settings-heading"><h1 className="settings-title">{title}</h1>{current && <p className="settings-description">현재 남은 수량 · {current}</p>}</header>
       <TextField
         variant="box"
         label={min === 1 ? "추가하거나 사용할 수량" : "숫자"}
@@ -46,9 +48,11 @@ function InputSheet({ initial, title, min = 0, onSubmit }: { readonly initial: n
         onMouseUp={(event) => event.preventDefault()}
         onChange={(event) => setText(event.target.value.replace(/\D/g, ""))}
       />
-      <div className="pad">
+      {min === 1 && <div className="settings-notice settings-preserved"><strong>확인만 하면 재고는 바뀌지 않아요</strong><p>돌아온 화면에서 사용 또는 추가를 눌러 적용해요.</p></div>}
+      </main><footer className="settings-actions">
         <Button display="block" disabled={value === null} onClick={() => value !== null && onSubmit(value)}>확인</Button>
-      </div>
+        <Button display="block" variant="weak" onClick={onCancel}>취소</Button>
+      </footer>
     </div>
   );
 }
@@ -81,9 +85,12 @@ export function QuantitySpinner({
   const showInput = () => {
     if (disabled) return;
     sheet.open({
+      className: "salim-numeric-sheet",
       children: (
         <InputSheet
           initial={displayed}
+          current={delta ? `${number}${unit}` : undefined}
+          onCancel={sheet.close}
           min={delta ? 1 : 0}
           title={delta ? "변경할 수량" : title}
           onSubmit={(value) => {
@@ -102,6 +109,8 @@ export function QuantitySpinner({
     event.stopPropagation();
     showInput();
   };
+
+  if (!delta) return <button type="button" className="quantity-absolute" disabled={disabled} aria-label={`수량 ${displayed}${unit}, 직접 입력`} aria-haspopup="dialog" onClick={showInput}>{displayed}{unit}</button>;
 
   return (
     <div className="quantity-control" data-size={size} onClick={openInput} role="group" aria-label={title}>
