@@ -22,4 +22,4 @@
 
 새 `salim-link.ait`는 `https://api.me-rojojun.dev/api/v1`을 사용한다. 사용자가 토스 콘솔에서 수동 업로드한다. 이전 스타일 번들을 대체하며 빌드 메타데이터에 SHA-256을 기록한다.
 
-[PR #7](https://github.com/Rojojun/app-toss/pull/7)은 Draft를 유지한다. 이번 작업으로 운영 배포나 머지를 수행하지 않았다. 전체 승인 화면의 렌더링 확인과 토스 호스트 검증이 남아 있으며, 기존 PostgreSQL 운영 구성과 V1 마이그레이션은 변경하지 않는다.
+기존 PR #7은 원격 main에 이미 병합된 것을 확인했다. 이번 스타일 수정은 [PR #8](https://github.com/Rojojun/app-toss/pull/8)에 별도 Draft로 올렸다. 이번 작업으로 운영 배포나 머지를 수행하지 않았다. 전체 승인 화면의 렌더링 확인과 토스 호스트 검증이 남아 있으며, 기존 PostgreSQL 운영 구성과 V1 마이그레이션은 변경하지 않는다.
