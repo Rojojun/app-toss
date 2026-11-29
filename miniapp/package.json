@@ -10,7 +10,8 @@
     "build": "vite build && ait build",
     "deploy": "ait deploy",
     "test:e2e": "playwright test",
-    "test:household": "node scripts/check-household-change.mjs"
+    "test:household": "node scripts/check-household-change.mjs",
+    "test:deploy": "node scripts/check-console-deploy.mjs"
   },
   "dependencies": {
     "@apps-in-toss/web-framework": "3.7.0",
