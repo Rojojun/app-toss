@@ -31,9 +31,12 @@ jobs:
           cache: npm
           cache-dependency-path: miniapp/package-lock.json
       - run: npm ci
-      - run: npm run test:api && npm run test:stock && npm run test:household
+      - run: npm run test:api && npm run test:stock && npm run test:household && npm run test:deploy
       - run: npx tsc --noEmit
-      - run: npx vite build
+      - run: npm run build
+        env:
+          AIT_APP_NAME: salim-link
+          VITE_API_BASE: https://api.me-rojojun.dev/api/v1
 
   browser:
     runs-on: ubuntu-latest

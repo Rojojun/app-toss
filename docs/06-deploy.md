@@ -1,6 +1,6 @@
 # Debian 홈서버 배포
 
-백엔드는 Dockerfile로 이미지를 만들고 `scripts/deploy-home.sh`가 `docker run`으로 실행한다. PostgreSQL 17은 홈서버의 기존 `postgres` 컨테이너를 사용한다. Compose는 사용하지 않는다. AWS Terraform과 state는 별도 정리 시점까지 보존한다.
+백엔드는 Dockerfile로 이미지를 만들고 `scripts/deploy-home.sh`가 `docker run`으로 실행한다. PostgreSQL 17은 홈서버의 기존 `postgres` 컨테이너를 사용한다. Compose는 사용하지 않는다. AWS houselink 인프라와 Terraform 코드는 사용자 요청으로 제거했다.
 
 ## 서버 파일과 설정
 
@@ -86,3 +86,7 @@ CI는 GitHub 호스팅 runner, 실제 교체 job만 홈서버 runner에서 실�
 - Docker 이미지 빌드와 실제 앱 기동 통과. 이관 데이터 사본으로 HTTP health, 사용자 10명의 인증된 내 정보 조회, 멤버십 4개의 물품 수량/버전, 모든 물품의 이력 건수를 확인했다.
 - 배포 스크립트의 최초 배포·정상 교체·상태 확인 실패 시 복구·잘못된 설정 사전 차단 테스트 4개 통과. 실제 홈서버 교체 테스트는 아직 하지 않았다.
 - Actions actionlint와 배포 스크립트 ShellCheck 통과. GHCR 업로드, amd64/arm64 원격 빌드, runner 배포, 토스 mTLS/HTTPS 실연동은 실제 Actions/홈서버에서 확인해야 한다.
+
+## 미니앱
+
+main CI 성공 후 토스 콘솔 자동 업로드 설정은 [미니앱 자동 업로드](18-miniapp-auto-deploy.md)를 참고한다. 백엔드 배포와 독립적으로 실행되며 최종 출시는 콘솔에서 진행한다.
